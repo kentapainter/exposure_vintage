@@ -1,0 +1,13 @@
+{
+  "itemGroup.exposurevintage": "Example Mod Tab",
+  "block.exposurevintage.example_block": "Example Block",
+  "item.exposurevintage.example_item": "Example Item",
+
+  "exposurevintage.configuration.title": "Exposure_vintage Configs",
+  "exposurevintage.configuration.section.exposurevintage.common.toml": "Exposure_vintage Configs",
+  "exposurevintage.configuration.section.exposurevintage.common.toml.title": "Exposure_vintage Configs",
+  "exposurevintage.configuration.items": "Item List",
+  "exposurevintage.configuration.logDirtBlock": "Log Dirt Block",
+  "exposurevintage.configuration.magicNumberIntroduction": "Magic Number Text",
+  "exposurevintage.configuration.magicNumber": "Magic Number"
+}
