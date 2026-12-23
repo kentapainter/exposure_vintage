@@ -1,0 +1,68 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "exposurevintage:item/incomplete_high_sensitivity_color_film_0"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.0859
+      },
+      "model": "exposurevintage:item/incomplete_high_sensitivity_color_film_1"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.1768
+      },
+      "model": "exposurevintage:item/incomplete_high_sensitivity_color_film_2"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.2677
+      },
+      "model": "exposurevintage:item/incomplete_high_sensitivity_color_film_3"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.3586
+      },
+      "model": "exposurevintage:item/incomplete_high_sensitivity_color_film_4"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.4495
+      },
+      "model": "exposurevintage:item/incomplete_high_sensitivity_color_film_5"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.5405
+      },
+      "model": "exposurevintage:item/incomplete_high_sensitivity_color_film_6"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.6314
+      },
+      "model": "exposurevintage:item/incomplete_high_sensitivity_color_film_7"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.7223
+      },
+      "model": "exposurevintage:item/incomplete_high_sensitivity_color_film_8"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.8132
+      },
+      "model": "exposurevintage:item/incomplete_high_sensitivity_color_film_9"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.9041
+      },
+      "model": "exposurevintage:item/incomplete_high_sensitivity_color_film_10"
+    }
+  ]
+}

@@ -1,13 +1,9 @@
 {
-  "itemGroup.exposurevintage": "Example Mod Tab",
-  "block.exposurevintage.example_block": "Example Block",
-  "item.exposurevintage.example_item": "Example Item",
-
-  "exposurevintage.configuration.title": "Exposure_vintage Configs",
-  "exposurevintage.configuration.section.exposurevintage.common.toml": "Exposure_vintage Configs",
-  "exposurevintage.configuration.section.exposurevintage.common.toml.title": "Exposure_vintage Configs",
-  "exposurevintage.configuration.items": "Item List",
-  "exposurevintage.configuration.logDirtBlock": "Log Dirt Block",
-  "exposurevintage.configuration.magicNumberIntroduction": "Magic Number Text",
-  "exposurevintage.configuration.magicNumber": "Magic Number"
+  "item.exposurevintage.incomplete_black_and_white_film": "Incomplete Black & White Film",
+  "item.exposurevintage.incomplete_high_sensitivity_black_and_white_film": "Incomplete High-Sensitivity Black & White Film",
+  "item.exposurevintage.incomplete_color_film": "Incomplete Color Film",
+  "item.exposurevintage.incomplete_high_sensitivity_color_film": "Incomplete High-Sensitivity Color Film",
+  "item.exposurevintage.incomplete_camera": "Incomplete Camera",
+  "item.exposurevintage.incomplete_lens": "Incomplete Lens",
+  "item.exposurevintage.incomplete_instant_camera": "Incomplete Instant Camera"
 }

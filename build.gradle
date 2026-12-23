@@ -93,13 +93,31 @@ repositories {
     maven { url = 'https://maven.createmod.net' } // Create
     maven { url = 'https://maven.blamejared.com/' } //JEI
     maven { url = "https://repo.sleeping.town/" } //EMI
+
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
 }
 
 dependencies {
     // We only extend Create's SequencedAssemblyItem, so the slim jar is enough to compile against.
     compileOnly("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
     //EMI
-    runtimeOnly("dev.emi:emi-neoforge:${version}")
+    //runtimeOnly("dev.emi:emi-neoforge:1.1.22+1.21.1")
+
+    // EMI 1.1.22+1.21.1+neoforge
+    runtimeOnly "maven.modrinth:fRiHVvU7:ouSj7NfF"
+
+    // JEI 19.21.2.313 (NeoForge 1.21.1) - Actúa como puente automático para EMI
+    runtimeOnly "maven.modrinth:u6dRKJwZ:zRGLFYRx"
 
 }
 // This block of code expands all declared replace properties in the specified resource targets.
@@ -114,6 +132,9 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_name               : mod_name,
             mod_license            : mod_license,
             mod_version            : mod_version,
+            create_version_range   : create_version_range,
+            exposure_version_range : exposure_version_range,
+            emi_version_range      : emi_version_range
     ]
     inputs.properties replaceProperties
     expand replaceProperties

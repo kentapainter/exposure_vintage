@@ -1,42 +1,64 @@
 package com.kenta.exposurevintage;
 
-import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
-
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-// An example config class. This is not required, but it's a good idea to have one to keep your config organized.
-// Demonstrates how to use Neo's config APIs
+/**
+ * Common config (config/exposure_create-common.toml). Film, camera, camera stand and interplanar projector
+ * recipes are always replaced; everything here is an optional extra. Changing a value needs a restart.
+ */
 public class Config {
-    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+    public static final ModConfigSpec SPEC;
 
-    public static final ModConfigSpec.BooleanValue LOG_DIRT_BLOCK = BUILDER
-            .comment("Whether to log the dirt block on common setup")
-            .define("logDirtBlock", true);
+    public static final ModConfigSpec.BooleanValue CONVERT_ALL;
+    public static final ModConfigSpec.BooleanValue EXPOSURE_EXTRAS;
+    public static final ModConfigSpec.BooleanValue EXPANDED_FILMS;
+    public static final ModConfigSpec.BooleanValue EXPANDED_LENSES;
+    public static final ModConfigSpec.BooleanValue EXPANDED_SLIDES;
+    public static final ModConfigSpec.BooleanValue POLAROID_CAMERA;
+    public static final ModConfigSpec.BooleanValue POLAROID_SLIDES;
 
-    public static final ModConfigSpec.IntValue MAGIC_NUMBER = BUILDER
-            .comment("A magic number")
-            .defineInRange("magicNumber", 42, 0, Integer.MAX_VALUE);
+    static {
+        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 
-    public static final ModConfigSpec.ConfigValue<String> MAGIC_NUMBER_INTRODUCTION = BUILDER
-            .comment("What you want the introduction message to be for the magic number")
-            .define("magicNumberIntroduction", "The magic number is... ");
+        CONVERT_ALL = b.comment(
+                "Master switch: turn EVERY optional recipe group below into Create recipes,",
+                "regardless of the individual options. Groups for mods that are not installed stay off.")
+                .translation("exposurevintage.configuration.convertAllRecipes")
+                .define("convertAllRecipes", false);
 
-    // a list of strings that are treated as resource locations for items
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> ITEM_STRINGS = BUILDER
-            .comment("A list of items to log on common setup.")
-            .defineListAllowEmpty("items", List.of("minecraft:iron_ingot"), () -> "", Config::validateItemName);
+        b.translation("exposurevintage.configuration.exposure").push("exposure");
+        EXPOSURE_EXTRAS = b.comment(
+                "Album, photograph frame, glass photograph frame and lightroom as Create (compacting) recipes.")
+                .translation("exposurevintage.configuration.exposure.extras")
+                .define("extras", false);
+        b.pop();
 
-    static final ModConfigSpec SPEC = BUILDER.build();
+        b.translation("exposurevintage.configuration.expanded").push("expanded");
+        b.comment("Only used when Exposure Expanded is installed.");
+        EXPANDED_FILMS = b.comment(
+                "Expanded's films (hi-cap, hi-res, Gameboy, CGA, C64, NES) as Create sequenced assembly.",
+                "On by default so they do not bypass the Create-gated base films.")
+                .translation("exposurevintage.configuration.expanded.films")
+                .define("films", true);
+        EXPANDED_LENSES = b.comment("Telescopic and panoramic lenses as Create sequenced assembly.")
+                .translation("exposurevintage.configuration.expanded.lenses")
+                .define("lenses", false);
+        EXPANDED_SLIDES = b.comment("Instant slides as Create mixing recipes. Also needs the Exposure Polaroid addon,", "which is what adds the slide items.")
+                .translation("exposurevintage.configuration.expanded.slides")
+                .define("slides", false);
+        b.pop();
 
-    private static boolean validateItemName(final Object obj) {
-        return obj instanceof String itemName && BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(itemName));
+        b.translation("exposurevintage.configuration.polaroid").push("polaroid");
+        b.comment("Only used when the Exposure: Polaroid addon is installed. On by default so the instant camera",
+                "and its slides do not bypass the Create-gated camera and films.");
+        POLAROID_CAMERA = b.comment("Instant camera as Create sequenced assembly.")
+                .translation("exposurevintage.configuration.polaroid.camera")
+                .define("camera", true);
+        POLAROID_SLIDES = b.comment("Instant slides as Create mixing recipes (original ingredients plus potion fluid).")
+                .translation("exposurevintage.configuration.polaroid.slides")
+                .define("slides", true);
+        b.pop();
+
+        SPEC = b.build();
     }
 }

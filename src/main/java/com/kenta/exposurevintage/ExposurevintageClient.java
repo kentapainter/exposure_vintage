@@ -1,5 +1,11 @@
 package com.kenta.exposurevintage;
 
+import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.registries.DeferredHolder;
+
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -21,11 +27,20 @@ public class ExposurevintageClient {
         // Do not forget to add translations for your config options to the en_us.json file.
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
     }
+ private static final ResourceLocation PROGRESS = ResourceLocation.fromNamespaceAndPath(Exposurevintage.MODID, "progress");
 
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
         // Some client setup code
         Exposurevintage.LOGGER.info("HELLO FROM CLIENT SETUP");
         Exposurevintage.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+    
+        event.enqueueWork(() -> {
+            for (DeferredHolder<Item, ? extends Item> entry : ModItems.ITEMS.getEntries()) {
+                if (entry.get() instanceof SequencedAssemblyItem item) {
+                    ItemProperties.register(item, PROGRESS, (stack, level, entity, seed) -> item.getProgress(stack));
+                }
+            }
+        });
     }
 }

@@ -1,0 +1,14 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "exposurevintage:item/incomplete_lens_0"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.495
+      },
+      "model": "exposurevintage:item/incomplete_lens_1"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "create:mechanical_crafting",
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    }
+  },
+  "pattern": [
+    " B ",
+    "SSS",
+    "SSS",
+    "AAA"
+  ],
+  "result": {
+    "id": "exposure:camera_stand"
+  },
+  "accept_mirrored": true
+}

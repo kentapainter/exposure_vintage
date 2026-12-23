@@ -1,0 +1,33 @@
+{
+  "item.exposurevintage.incomplete_black_and_white_film": "Rollo en blanco y negro incompleto",
+  "item.exposurevintage.incomplete_high_sensitivity_black_and_white_film": "Rollo en blanco y negro de alta sensibilidad incompleto",
+  "item.exposurevintage.incomplete_color_film": "Rollo a color incompleto",
+  "item.exposurevintage.incomplete_high_sensitivity_color_film": "Rollo a color de alta sensibilidad incompleto",
+  "item.exposurevintage.incomplete_camera": "Cámara incompleta",
+  "item.exposurevintage.incomplete_lens": "Lente incompleto",
+  "item.exposurevintage.incomplete_instant_camera": "Cámara instantánea incompleta",
+
+  "_comment": "Config exposure vintage",
+  
+  "exposurevintage.configuration.convertAllRecipes": "Convertir todas las recetas",
+  "exposurevintage.configuration.expanded": "Exposure Expandido",
+  "exposurevintage.configuration.polaroid": "Exposure Polaroid",
+  "exposurevintage.configuration.exposure": "Exposure",
+  "exposurevintage.configuration.exposure.tooltip": "Cambia algunas recetas de Exposure",
+  "exposurevintage.configuration.expanded.button": "Editar",
+  "exposurevintage.configuration.convertAllRecipes.tooltip": "Cambia todas las recetas en recetas de Create",
+  "exposurevintage.configuration.expanded.tooltip": "Si está instalado el mod expandido, cambia sus recetas",
+  "exposurevintage.configuration.title": "Configuración de Exposure Vintage",
+  "exposurevintage.configuration.section.exposurevintage.common.toml.title": "Configuración Common",
+  "exposurevintage.configuration.exposure.button": "Editar",
+  "exposurevintage.configuration.polaroid.button": "Editar",
+  "exposurevintage.configuration.polaroid.tooltip": "Si está instalado el mod Polaroid, cambia sus recetas",
+  "exposurevintage.configuration.polaroid.camera": "Cámara instantánea",
+  "exposurevintage.configuration.polaroid.slides": "Instantáneas",
+  "exposurevintage.configuration.expanded.slides": "Diapositivas",
+  "exposurevintage.configuration.expanded.films": "Películas",
+  "exposurevintage.configuration.expanded.lenses": "Lentes",
+  "exposurevintage.configuration.extras": "Extras",
+  "exposurevintage.configuration.exposure.extras": "Extras de Exposure",
+  "exposurevintage.configuration.exposure.extras.tooltip": "Album, Marcos de fotos y lightroom tendran recetas de Create(compactar)"
+}

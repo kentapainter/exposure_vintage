@@ -27,7 +27,6 @@ of a crafting table.
 
 | Minecraft | Loader | Requires |
 |---|---|---|
-| 1.20.1 | Forge | Create 6.0.7+, Exposure 1.9.x |
 | 1.21.1 | NeoForge | Create 6.0.7+, Exposure 1.9.x |
 
 Additional Resources: 

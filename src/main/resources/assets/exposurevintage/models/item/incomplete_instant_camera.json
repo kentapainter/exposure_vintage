@@ -1,0 +1,32 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "exposurevintage:item/incomplete_instant_camera_0"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.195
+      },
+      "model": "exposurevintage:item/incomplete_instant_camera_1"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.395
+      },
+      "model": "exposurevintage:item/incomplete_instant_camera_2"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.595
+      },
+      "model": "exposurevintage:item/incomplete_instant_camera_3"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.795
+      },
+      "model": "exposurevintage:item/incomplete_instant_camera_4"
+    }
+  ]
+}
