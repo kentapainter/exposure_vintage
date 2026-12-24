@@ -65,14 +65,48 @@ public class RecipePacks {
             return;
         }
         for (Group group : GROUPS) {
-            if (!group.enabled()) {
+            // 1. Solo verificamos que los mods/ítems requeridos existan, NO la config
+            boolean modsLoaded = group.requiredMods().stream().allMatch(RecipePacks::isModOrFeatureLoaded);
+            if (!modsLoaded) {
                 continue;
             }
-            LOGGER.info("Enabling Create recipe group '{}'", group.dir());
+            // 2. Registramos con alwaysActive = false para poder activarlo/desactivarlo luego
             event.addPackFinders(
                     ResourceLocation.fromNamespaceAndPath(Exposurevintage.MODID, "resourcepacks/" + group.dir()),
-                    PackType.SERVER_DATA, Component.literal(group.title()), PackSource.BUILT_IN,
-                    true, Pack.Position.TOP);
+                    PackType.SERVER_DATA,
+                    Component.literal(group.title()),
+                    PackSource.BUILT_IN,
+                    false,
+                    Pack.Position.TOP);
+        }
+    }
+
+    public static void syncPacksWithConfig(net.minecraft.server.MinecraftServer server) {
+        var repo = server.getPackRepository();
+        java.util.List<String> selected = new java.util.ArrayList<>(repo.getSelectedIds());
+        boolean changed = false;
+
+        for (Group group : GROUPS) {
+            String packId = "mod/" + Exposurevintage.MODID + ":resourcepacks/" + group.dir();
+            if (repo.getPack(packId) == null) {
+                continue;
+            }
+
+            boolean shouldEnable = group.enabled();
+            if (shouldEnable && !selected.contains(packId)) {
+                selected.add(packId);
+                changed = true;
+                LOGGER.info("Enabling Create recipe group '{}'", group.dir());
+            } else if (!shouldEnable && selected.contains(packId)) {
+                selected.remove(packId);
+                changed = true;
+                LOGGER.info("Disabling Create recipe group '{}'", group.dir());
+            }
+        }
+
+        if (changed) {
+            repo.setSelected(selected);
+            server.reloadResources(selected);
         }
     }
 }

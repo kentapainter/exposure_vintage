@@ -23,6 +23,23 @@ public class Exposurevintage {
     public Exposurevintage(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(RecipePacks::onAddPackFinders); // <-- FALTABA ESTA LÍNEA
 
+        // 1. Al guardar cambios en la pantalla de configuración (ModBus)
+modEventBus.addListener((net.neoforged.fml.event.config.ModConfigEvent.Reloading event) -> {
+    if (event.getConfig().getSpec() == Config.SPEC) {
+        var server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
+        if (server != null) {
+            server.execute(() -> RecipePacks.syncPacksWithConfig(server));
+        }
+    }
+});
+
+// 2. Al cargar un mundo nuevo o existente (GameBus)
+net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+    (net.neoforged.neoforge.event.server.ServerAboutToStartEvent event) -> {
+        RecipePacks.syncPacksWithConfig(event.getServer());
+    }
+);
+
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::addCreative);
 
@@ -35,7 +52,7 @@ public class Exposurevintage {
     // Method to add items to exposure tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         //1.check if exposure mod is loaded
-        if (!ModList.get().isLoaded("exposure")) {
+        if (!ModList.get().isLoaded("exposure") || !event.hasPermissions()) { // Check if the Exposure mod is loaded and if the operator tab is on
             return;
         }
 

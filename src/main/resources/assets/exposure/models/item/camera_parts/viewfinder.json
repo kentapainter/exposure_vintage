@@ -1,0 +1,7 @@
+{
+	"format_version": "1.21.6",
+	"credit": "Made with Blockbench",
+	"overrides": [
+		{"predicate": {"exposure:camera_gold": 1}, "model": "exposure:item/camera_parts/viewfinder_gold"}
+	]
+}
