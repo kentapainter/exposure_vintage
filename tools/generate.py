@@ -46,31 +46,21 @@ def ingredient(spec_str):
     return {"item": spec_str}
 
 
-def potion_fluid(t, potion_id, bottles=None):
+def potion_fluid(t, potion_id, bottles=None, bottle="regular"):
     amount = FLUID_AMOUNT_MB * (bottles or spec.FILL_BOTTLES)
     if t["legacy"]:
         return {"fluid": "create:potion", "amount": amount,
-                "nbt": {"Potion": potion_id, "Bottle": "REGULAR"}}
+                "nbt": {"Potion": potion_id, "Bottle": bottle.upper()}}
     # Not Create's "fluid_stack": that is a deprecated fallback which only Create parses, and KubeJS rejects it.
     return {
         "type": "neoforge:components",
         "fluids": "create:potion",
         "amount": amount,
         "components": {
-            "create:potion_fluid_bottle_type": "regular",
+            "create:potion_fluid_bottle_type": bottle.lower(),
             "minecraft:potion_contents": {"potion": potion_id},
         },
     }
-
-
-def water_fluid(t):
-    amount = FLUID_AMOUNT_MB * spec.MIXING_FLUID_BOTTLES
-    if t["legacy"]:
-        return {"fluid": "minecraft:water", "amount": amount}
-    return {"type": "neoforge:single", "fluid": "minecraft:water", "amount": amount}
-
-
-# ---------------------------------------------------------------- recipe builders
 
 def step_json(t, step, transitional_id):
     kind = step[0]
@@ -81,13 +71,22 @@ def step_json(t, step, transitional_id):
     if kind == "deploy_tag":
         return {"type": "create:deploying", "ingredients": [held, {"tag": step[1]}], "results": out}
     if kind == "fill":
-        return {"type": "create:filling", "ingredients": [held, potion_fluid(t, step[1])], "results": out}
+        bottle = step[2] if len(step) > 2 else "regular"
+        return {"type": "create:filling", "ingredients": [held, potion_fluid(t, step[1], bottle=bottle)], "results": out}
     if kind == "press":
         return {"type": "create:pressing", "ingredients": [held], "results": out}
     if kind == "cut":
         return {"type": "create:cutting", "ingredients": [held], "results": out}
     raise ValueError(f"unknown step kind: {kind}")
 
+def water_fluid(t):
+    amount = FLUID_AMOUNT_MB * spec.MIXING_FLUID_BOTTLES
+    if t["legacy"]:
+        return {"fluid": "minecraft:water", "amount": amount}
+    return {"type": "neoforge:single", "fluid": "minecraft:water", "amount": amount}
+
+
+# ---------------------------------------------------------------- recipe builders
 
 def sequenced_json(t, r):
     transitional_id = f"{spec.MOD_ID}:{r['transitional']}"

@@ -110,11 +110,11 @@ def vanity_film(result, opener, extra_after_first=None):
 
 RECIPES = [
     # ============================================================ BASE (always on)
-    # --- Black & white film: one cheap emulsion (Swiftness / sugar) ---
+    # --- Black & white film: one cheap emulsion (similar to original mod) ---
     seq("base", "exposure:black_and_white_film", "create:iron_sheet", "incomplete_black_and_white_film", [
         ("deploy", "minecraft:dried_kelp"),     # film base
         ("deploy", "minecraft:bone_meal"),      # gelatin binder
-        ("fill", "minecraft:swiftness"),        # silver-halide emulsion
+        ("fill", "minecraft:water", "splash"),  # silver-halide emulsion
         ("press",),                             # coat evenly
         ("cut",),                               # slit to width
         ("deploy", "minecraft:iron_nugget"),    # spool cap
@@ -146,12 +146,12 @@ RECIPES = [
     ] + COLOR_FINISH),
     # --- Camera: brass casing body ---
     seq("base", "exposure:camera", "create:brass_casing", "incomplete_camera", [
-        ("cut",),        # body parts
-        ("deploy", "minecraft:dried_kelp"),     # bellows
-        ("deploy", "create:super_glue"),        # adhesive
+        ("cut",),                                   # body parts
+        ("deploy", "minecraft:dried_kelp"),         # bellows
+        ("deploy", "create:super_glue"),            # adhesive
         ("deploy_tag", "c:glass_panes/colorless"),  # lens
-        ("deploy", "minecraft:lever"),          # film advance
-        ("deploy_tag", "minecraft:buttons"),    # shutter release
+        ("deploy", "minecraft:lever"),              # film advance
+        ("deploy_tag", "minecraft:buttons"),        # shutter release
     ]),
     # --- Camera stand: tall tripod, mechanical crafter ---
     mech("base", "exposure:camera_stand", [
@@ -247,10 +247,10 @@ RECIPES = [
     # Instant camera: the vanilla crafter/crafting table becomes a Mechanical Crafter (the printer). Opens with it,
     # so it cannot be confused with the base camera (also brass casing, but opening with an iron sheet).
     seq("polaroid_camera", "exposure_polaroid:instant_camera", "create:brass_casing", "incomplete_instant_camera", [
-        ("deploy", "create:mechanical_crafter"),    # printer unit; distinguishing first step
+        ("deploy", "minecraft:crafter"),            # printer unit; distinguishing first step
         ("deploy", "create:iron_sheet"),            # body plating
         ("press",),
-        ("deploy", "minecraft:glass_pane"),         # lens
+        ("deploy_tag", "c:glass_panes/colorless"),  # lens
         ("deploy_tag", "exposure:flashes"),         # built-in flash
         ("deploy_tag", "minecraft:buttons"),        # shutter release
     ]),

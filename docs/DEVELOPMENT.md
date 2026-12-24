@@ -130,3 +130,13 @@ different step count spread over the same sprites.
 `ExposurevintageClient.java` exposes Create's assembly progress as the `exposure_create:progress` item property and the
 generated item models switch stage on it. To change the art, edit `tools/textures.py`, preview with
 `python tools/textures.py preview.png`, then run the generator.
+
+There is a function within `generate.py` that can replace generated files with custom ones. You need to create a folder 
+named `custom_textures` in the project root—the same directory where `build` and `tools` are located—so that 
+the code can detect this directory and replace the corresponding files.
+
+Make sure to name the files correctly so they can replace the existing ones;
+ex.: `incomplete_camera_0`.
+
+Once your texture is ready, keep in mind that the project uses 16x16 assets (though you can change them to 32x32
+by adjusting the code accordingly). Finally, run `generate.py` from your terminal.
