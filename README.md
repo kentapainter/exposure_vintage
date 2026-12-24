@@ -1,22 +1,13 @@
+<img width="1570" height="380" alt="banner" src="docs/banner.png" />
 
-Installation information
-=======
-
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
-
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
-
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
 
 Description:
 ============
 Replaces [Exposure](https://modrinth.com/mod/exposure)'s crafting recipes with
 [Create](https://modrinth.com/mod/create) processing recipes, so cameras and film come off an assembly line instead
 of a crafting table.
+
+And to make everything fit, I changed the textures to make them look like they're from the 19th century, so they have the Create style.
 
 - **Film**: sequenced assembly on iron or golden sheets, with potions standing in for the photographic chemistry.
 - **Camera**: sequenced assembly on a brass casing with a precision mechanism.
@@ -35,3 +26,5 @@ Community Documentation: https://docs.neoforged.net/
 NeoForged Discord: https://discord.neoforged.net/
 
 Camera and film sprites in the artwork are from Exposure (MIT, mortuusars).
+All items from Exposure and Polaroid in the texturepack are from (ARR, soytutta).
+I made changes to the GUI and some items, and added some of my own incomplete items.

@@ -57,12 +57,12 @@ convertAllRecipes = false   # master switch: every group below on (Expanded ones
 
 | Item | Type | Summary |
 |---|---|---|
-| B&W film | sequenced | iron sheet; kelp, bone meal, Swiftness, press, cut, nugget |
+| B&W film | sequenced | iron sheet; dried kelp, bone meal, water splash potion, press, cut, iron nugget |
 | High-sensitivity B&W | sequenced | opens with prismarine; adds Night Vision sensitizer |
 | Color film | sequenced | golden sheet; Swiftness / Poison / Weakness layers, pressed between |
 | High-sensitivity color | sequenced | opens with prismarine; adds Night Vision |
-| Camera | sequenced | brass casing, iron sheet, glass pane, precision mechanism, lever, button |
-| Camera stand | mechanical crafting | 3x5 tripod: iron sheet, 6 sticks, 2 andesite alloy |
+| Camera | sequenced | brass casing, cut, dried kelp, super glue, glass pane, lever, button |
+| Camera stand | mechanical crafting | 3x4 tripod: brass sheet, 6 sticks, 3 andesite alloy |
 | Interplanar projector | mechanical crafting | 5x5 diamond: 4 brass sheets, 4 tinted glass, 4 electron tubes, ender eye |
 
 **Optional**: `exposure_extras` (album, photograph frame, glass frame, lightroom: compacting);
@@ -73,7 +73,7 @@ sequenced); `expanded_slides` (six instant slides: mixing with a Swiftness potio
 
 | Item | Type | Summary |
 |---|---|---|
-| Instant camera | sequenced | brass casing; opens with a Mechanical Crafter (the printer, replacing the vanilla crafter), then iron sheet, press, glass pane, flash, button |
+| Instant camera | sequenced | brass casing; opens with a Minecraft Crafter, then iron sheet, press, glass pane, flash, button |
 | 4 instant slides | mixing | every original ingredient (3 per craft) plus a Swiftness potion; the high-sensitivity slides add Night Vision |
 
 Potions are one bottle per fill step and are all renewable: sugar (Swiftness), spider eyes (Poison, Weakness),
