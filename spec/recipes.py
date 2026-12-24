@@ -144,12 +144,12 @@ RECIPES = [
         ("fill", "minecraft:night_vision"),     # low-light sensitizer
         ("press",),
     ] + COLOR_FINISH),
-    # --- Camera: brass casing body, precision-mechanism shutter ---
+    # --- Camera: brass casing body ---
     seq("base", "exposure:camera", "create:brass_casing", "incomplete_camera", [
-        ("deploy", "create:iron_sheet"),        # body plating
-        ("press",),
-        ("deploy", "minecraft:glass_pane"),     # lens
-        ("deploy", "create:precision_mechanism"),  # shutter
+        ("cut",),        # body parts
+        ("deploy", "minecraft:dried_kelp"),     # bellows
+        ("deploy", "create:super_glue"),        # adhesive
+        ("deploy_tag", "c:glass_panes/colorless"),  # lens
         ("deploy", "minecraft:lever"),          # film advance
         ("deploy_tag", "minecraft:buttons"),    # shutter release
     ]),

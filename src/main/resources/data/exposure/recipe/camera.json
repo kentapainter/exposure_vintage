@@ -11,23 +11,7 @@
   ],
   "sequence": [
     {
-      "type": "create:deploying",
-      "ingredients": [
-        {
-          "item": "exposurevintage:incomplete_camera"
-        },
-        {
-          "item": "create:iron_sheet"
-        }
-      ],
-      "results": [
-        {
-          "id": "exposurevintage:incomplete_camera"
-        }
-      ]
-    },
-    {
-      "type": "create:pressing",
+      "type": "create:cutting",
       "ingredients": [
         {
           "item": "exposurevintage:incomplete_camera"
@@ -46,7 +30,7 @@
           "item": "exposurevintage:incomplete_camera"
         },
         {
-          "item": "minecraft:glass_pane"
+          "item": "minecraft:dried_kelp"
         }
       ],
       "results": [
@@ -62,7 +46,23 @@
           "item": "exposurevintage:incomplete_camera"
         },
         {
-          "item": "create:precision_mechanism"
+          "item": "create:super_glue"
+        }
+      ],
+      "results": [
+        {
+          "id": "exposurevintage:incomplete_camera"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "exposurevintage:incomplete_camera"
+        },
+        {
+          "tag": "c:glass_panes/colorless"
         }
       ],
       "results": [

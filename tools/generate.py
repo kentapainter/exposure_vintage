@@ -248,12 +248,19 @@ def build_target(t):
 
 def build_textures():
     out = {}
+    custom_dir = ROOT / "custom_textures"
     for k in spec.INCOMPLETE_ITEMS:
         for i, px in enumerate(art.stages(k)):
-            buf = io.BytesIO()
-            art.to_image(px).save(buf, format="PNG", optimize=True)
-            out[f"assets/{spec.MOD_ID}/textures/item/{k}_{i}.png"] = buf.getvalue()
+            filename = f"{k}_{i}.png"
+            custom_file = custom_dir / filename
+            if custom_file.exists():
+                out[f"assets/{spec.MOD_ID}/textures/item/{filename}"] = custom_file.read_bytes()
+            else:
+                buf = io.BytesIO()
+                art.to_image(px).save(buf, format="PNG", optimize=True)
+                out[f"assets/{spec.MOD_ID}/textures/item/{filename}"] = buf.getvalue()
     return out
+
 
 
 def same_file(path, data):
