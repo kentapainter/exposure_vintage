@@ -6,6 +6,8 @@
   "item.exposurevintage.incomplete_camera": "Cámara incompleta",
   "item.exposurevintage.incomplete_lens": "Lente incompleto",
   "item.exposurevintage.incomplete_instant_camera": "Cámara instantánea incompleta",
+  "item.exposurevintage.incomplete_expanded_film": "Rollo de expanded incompleto",
+  "item.exposurevintage.incomplete_expanded_vanity_film": "Rollo de vanidad de expanded incompleto",
 
   "_comment": "Config exposure vintage",
   

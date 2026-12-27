@@ -15,8 +15,8 @@ And to make everything fit, I changed the textures to make them look like they'r
 - **Optional**: albums, frames and the lightroom, plus recipes for
   [Exposure Expanded](https://github.com/Sparkwave2/exposure-expanded) and
   [Exposure: Polaroid](https://github.com/mortuusars/ExposurePolaroid) when they are installed.
-  Options can be changed via the mods menu or the config files.
-  If for any reason you want to view the mod's items while in Creative mode...devs: you must enable the option for the operator tab; otherwise, they remain hidden. (They are included within the "Exposure" tab).
+- Options can be changed via the mods menu or the config files.
+- If for any reason you want to view the mod's items while in Creative mode...devs: you must enable the option for the operator tab; otherwise, they remain hidden. (They are included within the "Exposure" tab).
 
 | Minecraft | Loader | Requires |
 |---|---|---|

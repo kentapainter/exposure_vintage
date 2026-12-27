@@ -63,7 +63,7 @@ convertAllRecipes = false   # master switch: every group below on (Expanded ones
 | High-sensitivity color | sequenced | opens with prismarine; adds Night Vision |
 | Camera | sequenced | brass casing, cut, dried kelp, super glue, glass pane, lever, button |
 | Camera stand | mechanical crafting | 3x4 tripod: brass sheet, 6 sticks, 3 andesite alloy |
-| Interplanar projector | mechanical crafting | 5x5 diamond: 4 brass sheets, 4 tinted glass, 4 electron tubes, ender eye |
+| Interplanar projector | mechanical crafting | 5x5 diamond: 4 brass sheets, 4 tinted glass, 1 electron tubes, 3 redstone dusk, ender eye |
 
 **Optional**: `exposure_extras` (album, photograph frame, glass frame, lightroom: compacting);
 `expanded_films` (hi-cap, hi-res, Gameboy, CGA, C64, NES: sequenced); `expanded_lenses` (telescopic, panoramic:

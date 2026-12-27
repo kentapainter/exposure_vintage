@@ -231,6 +231,29 @@ def build_target(t):
             "exposure:component_transferring"
         ]
     }).encode()
+    CONFIG_EN_US = {
+    "exposurevintage.configuration.title": "Exposure Vintage Configuration",
+    "exposurevintage.configuration.section.exposurevintage.common.toml.title": "Common Configuration",
+    "exposurevintage.configuration.convertAllRecipes": "Convert All Recipes",
+    "exposurevintage.configuration.convertAllRecipes.tooltip": "Converts all recipes into Create recipes",
+    "exposurevintage.configuration.exposure": "Exposure",
+    "exposurevintage.configuration.exposure.button": "Edit",
+    "exposurevintage.configuration.exposure.tooltip": "Changes some Exposure recipes",
+    "exposurevintage.configuration.expanded": "Exposure Expanded",
+    "exposurevintage.configuration.expanded.button": "Edit",
+    "exposurevintage.configuration.expanded.tooltip": "If Exposure Expanded is installed, changes its recipes",
+    "exposurevintage.configuration.expanded.films": "Films",
+    "exposurevintage.configuration.expanded.lenses": "Lenses",
+    "exposurevintage.configuration.expanded.slides": "Slides",
+    "exposurevintage.configuration.polaroid": "Exposure Polaroid",
+    "exposurevintage.configuration.polaroid.button": "Edit",
+    "exposurevintage.configuration.polaroid.tooltip": "If Exposure Polaroid is installed, changes its recipes",
+    "exposurevintage.configuration.polaroid.camera": "Instant Camera",
+    "exposurevintage.configuration.polaroid.slides": "Instant Slides",
+    "exposurevintage.configuration.extras": "Extras",
+    "exposurevintage.configuration.exposure.extras": "Exposure Extras",
+    "exposurevintage.configuration.exposure.extras.tooltip": "Albums, photograph frames, and lightrooms get Create compacting recipes",
+    }
 
     for group, (_, title) in spec.GROUPS.items():
         if group == "base":
@@ -238,8 +261,9 @@ def build_target(t):
         files[f"resourcepacks/{group}/pack.mcmeta"] = dump(
             {"pack": {"description": title, "pack_format": t["pack_format"]}}).encode()
 
-    files[f"assets/{mod}/lang/en_us.json"] = dump(
-        {f"item.{mod}.{k}": v for k, v in spec.INCOMPLETE_ITEMS.items()}).encode()
+    en_us = {f"item.{mod}.{k}": v for k, v in spec.INCOMPLETE_ITEMS.items()}
+    en_us.update(CONFIG_EN_US)
+    files[f"assets/{mod}/lang/en_us.json"] = dump(en_us).encode()
     # One sprite per assembly stage. The item model itself is stage 0; overrides swap in the later stages
     # as Create's assembly progress (0..1, exposed by ExposurevintageClient.java) passes i / stage count.
     for k in spec.INCOMPLETE_ITEMS:
