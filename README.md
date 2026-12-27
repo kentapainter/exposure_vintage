@@ -10,11 +10,13 @@ of a crafting table.
 And to make everything fit, I changed the textures to make them look like they're from the 19th century, so they have the Create style.
 
 - **Film**: sequenced assembly on iron or golden sheets, with potions standing in for the photographic chemistry.
-- **Camera**: sequenced assembly on a brass casing with a precision mechanism.
+- **Camera**: sequenced assembly on a brass casing.
 - **Camera stand, interplanar projector**: mechanical crafting.
 - **Optional**: albums, frames and the lightroom, plus recipes for
   [Exposure Expanded](https://github.com/Sparkwave2/exposure-expanded) and
   [Exposure: Polaroid](https://github.com/mortuusars/ExposurePolaroid) when they are installed.
+  Options can be changed via the mods menu or the config files.
+  If for any reason you want to view the mod's items while in Creative mode...devs: you must enable the option for the operator tab; otherwise, they remain hidden. (They are included within the "Exposure" tab).
 
 | Minecraft | Loader | Requires |
 |---|---|---|
