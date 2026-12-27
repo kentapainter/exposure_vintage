@@ -67,19 +67,6 @@
       ]
     },
     {
-      "type": "create:pressing",
-      "ingredients": [
-        {
-          "item": "exposurevintage:incomplete_color_film"
-        }
-      ],
-      "results": [
-        {
-          "id": "exposurevintage:incomplete_color_film"
-        }
-      ]
-    },
-    {
       "type": "create:filling",
       "ingredients": [
         {
@@ -95,19 +82,6 @@
               "potion": "minecraft:long_poison"
             }
           }
-        }
-      ],
-      "results": [
-        {
-          "id": "exposurevintage:incomplete_color_film"
-        }
-      ]
-    },
-    {
-      "type": "create:pressing",
-      "ingredients": [
-        {
-          "item": "exposurevintage:incomplete_color_film"
         }
       ],
       "results": [

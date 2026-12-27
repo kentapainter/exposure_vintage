@@ -1,0 +1,50 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "exposurevintage:item/incomplete_expanded_vanity_film_0"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.12
+      },
+      "model": "exposurevintage:item/incomplete_expanded_vanity_film_1"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.245
+      },
+      "model": "exposurevintage:item/incomplete_expanded_vanity_film_2"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.37
+      },
+      "model": "exposurevintage:item/incomplete_expanded_vanity_film_3"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.495
+      },
+      "model": "exposurevintage:item/incomplete_expanded_vanity_film_4"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.62
+      },
+      "model": "exposurevintage:item/incomplete_expanded_vanity_film_5"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.745
+      },
+      "model": "exposurevintage:item/incomplete_expanded_vanity_film_6"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.87
+      },
+      "model": "exposurevintage:item/incomplete_expanded_vanity_film_7"
+    }
+  ]
+}

@@ -14,7 +14,7 @@
       "type": "create:deploying",
       "ingredients": [
         {
-          "item": "exposurevintage:incomplete_black_and_white_film"
+          "item": "exposurevintage:incomplete_expanded_film"
         },
         {
           "item": "minecraft:redstone"
@@ -22,7 +22,7 @@
       ],
       "results": [
         {
-          "id": "exposurevintage:incomplete_black_and_white_film"
+          "id": "exposurevintage:incomplete_expanded_film"
         }
       ]
     },
@@ -30,7 +30,7 @@
       "type": "create:deploying",
       "ingredients": [
         {
-          "item": "exposurevintage:incomplete_black_and_white_film"
+          "item": "exposurevintage:incomplete_expanded_film"
         },
         {
           "item": "minecraft:dried_kelp"
@@ -38,7 +38,7 @@
       ],
       "results": [
         {
-          "id": "exposurevintage:incomplete_black_and_white_film"
+          "id": "exposurevintage:incomplete_expanded_film"
         }
       ]
     },
@@ -46,7 +46,7 @@
       "type": "create:deploying",
       "ingredients": [
         {
-          "item": "exposurevintage:incomplete_black_and_white_film"
+          "item": "exposurevintage:incomplete_expanded_film"
         },
         {
           "item": "minecraft:bone_meal"
@@ -54,7 +54,7 @@
       ],
       "results": [
         {
-          "id": "exposurevintage:incomplete_black_and_white_film"
+          "id": "exposurevintage:incomplete_expanded_film"
         }
       ]
     },
@@ -62,7 +62,7 @@
       "type": "create:filling",
       "ingredients": [
         {
-          "item": "exposurevintage:incomplete_black_and_white_film"
+          "item": "exposurevintage:incomplete_expanded_film"
         },
         {
           "type": "neoforge:components",
@@ -78,7 +78,7 @@
       ],
       "results": [
         {
-          "id": "exposurevintage:incomplete_black_and_white_film"
+          "id": "exposurevintage:incomplete_expanded_film"
         }
       ]
     },
@@ -86,12 +86,12 @@
       "type": "create:pressing",
       "ingredients": [
         {
-          "item": "exposurevintage:incomplete_black_and_white_film"
+          "item": "exposurevintage:incomplete_expanded_film"
         }
       ],
       "results": [
         {
-          "id": "exposurevintage:incomplete_black_and_white_film"
+          "id": "exposurevintage:incomplete_expanded_film"
         }
       ]
     },
@@ -99,12 +99,12 @@
       "type": "create:cutting",
       "ingredients": [
         {
-          "item": "exposurevintage:incomplete_black_and_white_film"
+          "item": "exposurevintage:incomplete_expanded_film"
         }
       ],
       "results": [
         {
-          "id": "exposurevintage:incomplete_black_and_white_film"
+          "id": "exposurevintage:incomplete_expanded_film"
         }
       ]
     },
@@ -112,7 +112,7 @@
       "type": "create:deploying",
       "ingredients": [
         {
-          "item": "exposurevintage:incomplete_black_and_white_film"
+          "item": "exposurevintage:incomplete_expanded_film"
         },
         {
           "item": "minecraft:iron_nugget"
@@ -120,12 +120,12 @@
       ],
       "results": [
         {
-          "id": "exposurevintage:incomplete_black_and_white_film"
+          "id": "exposurevintage:incomplete_expanded_film"
         }
       ]
     }
   ],
   "transitional_item": {
-    "id": "exposurevintage:incomplete_black_and_white_film"
+    "id": "exposurevintage:incomplete_expanded_film"
   }
 }

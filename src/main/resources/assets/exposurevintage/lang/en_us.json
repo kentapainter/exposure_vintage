@@ -5,5 +5,7 @@
   "item.exposurevintage.incomplete_high_sensitivity_color_film": "Incomplete High-Sensitivity Color Film",
   "item.exposurevintage.incomplete_camera": "Incomplete Camera",
   "item.exposurevintage.incomplete_lens": "Incomplete Lens",
-  "item.exposurevintage.incomplete_instant_camera": "Incomplete Instant Camera"
+  "item.exposurevintage.incomplete_instant_camera": "Incomplete Instant Camera",
+  "item.exposurevintage.incomplete_expanded_film": "Incomplete Expanded Film",
+  "item.exposurevintage.incomplete_expanded_vanity_film": "Incomplete Expanded Vanity Film"
 }

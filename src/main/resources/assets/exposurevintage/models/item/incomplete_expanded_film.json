@@ -1,0 +1,38 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "exposurevintage:item/incomplete_expanded_film_0"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.1617
+      },
+      "model": "exposurevintage:item/incomplete_expanded_film_1"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.3283
+      },
+      "model": "exposurevintage:item/incomplete_expanded_film_2"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.495
+      },
+      "model": "exposurevintage:item/incomplete_expanded_film_3"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.6617
+      },
+      "model": "exposurevintage:item/incomplete_expanded_film_4"
+    },
+    {
+      "predicate": {
+        "exposurevintage:progress": 0.8283
+      },
+      "model": "exposurevintage:item/incomplete_expanded_film_5"
+    }
+  ]
+}

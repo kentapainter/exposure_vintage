@@ -34,13 +34,16 @@ MIXING_FLUID_BOTTLES = 1
 # "base" is special-cased by the generator. Expanded's instant-slide items only exist when the
 # Exposure Polaroid addon is installed, so the slides group needs both mods.
 GROUPS = {
-    "base": ([], "Exposure: Create Recipes (base)"),
-    "exposure_extras": ([], "Exposure: Create Recipes (extras)"),
-    "expanded_films": (["exposure_expanded"], "Exposure: Create Recipes (Expanded films)"),
-    "expanded_lenses": (["exposure_expanded"], "Exposure: Create Recipes (Expanded lenses)"),
-    "expanded_slides": (["exposure_expanded", "exposure_polaroid"], "Exposure: Create Recipes (Expanded slides)"),
-    "polaroid_camera": (["exposure_polaroid"], "Exposure: Create Recipes (Polaroid camera)"),
-    "polaroid_slides": (["exposure_polaroid"], "Exposure: Create Recipes (Polaroid slides)"),
+    # main description for the mod pack.mcmeta
+    "base": ([], "Exposure Vintage Recipes (base)\nBy§qKenta"),
+
+    # this lines control pack.mcmeta descriptions for the built-in data packs in resourcepacks/<group>/
+    "exposure_extras": ([], "Exposure Vintage Recipes (extras)"),
+    "expanded_films": (["exposure_expanded"], "Exposure Vintage Recipes (Expanded films)"),
+    "expanded_lenses": (["exposure_expanded"], "Exposure Vintage Recipes (Expanded lenses)"),
+    "expanded_slides": (["exposure_expanded", "exposure_polaroid"], "Exposure Vintage Recipes (Expanded slides)"),
+    "polaroid_camera": (["exposure_polaroid"], "Exposure Vintage Recipes (Polaroid camera)"),
+    "polaroid_slides": (["exposure_polaroid"], "Exposure Vintage Recipes (Polaroid slides)"),
 }
 
 # Transitional ("incomplete") items. Registered by Java, textured by placeholder art.
@@ -53,6 +56,8 @@ INCOMPLETE_ITEMS = {
     "incomplete_camera": "Incomplete Camera",
     "incomplete_lens": "Incomplete Lens",
     "incomplete_instant_camera": "Incomplete Instant Camera",
+    "incomplete_expanded_film": "Incomplete Expanded Film",
+    "incomplete_expanded_vanity_film": "Incomplete Expanded Vanity Film",
 }
 
 
@@ -83,26 +88,26 @@ def mix(group, result, ingredients, count=1, fluids=("water",)):
 
 # Color chemistry: three emulsion layers (cyan / green / grey), all spider-farm + sugar-cane tier.
 COLOR_LAYERS = [
-    ("fill", "minecraft:swiftness"), ("press",),
-    ("fill", "minecraft:poison"), ("press",),
+    ("fill", "minecraft:swiftness"),
+    ("fill", "minecraft:poison"),
     ("fill", "minecraft:weakness"), ("press",),
 ]
 COLOR_FINISH = [("cut",), ("deploy", "minecraft:lapis_lazuli"), ("deploy", "minecraft:gold_nugget")]
 # "Fine grain" chemistry for Expanded hi-res film: extended (redstone) potions.
 LONG_COLOR_LAYERS = [
-    ("fill", "minecraft:long_swiftness"), ("press",),
-    ("fill", "minecraft:long_poison"), ("press",),
+    ("fill", "minecraft:long_swiftness"),
+    ("fill", "minecraft:long_poison"),
     ("fill", "minecraft:long_weakness"), ("press",),
 ]
 
 
-def vanity_film(result, opener, extra_after_first=None):
+def vanity_film(result, opener, extra_after_first=None, transitional="incomplete_expanded_vanity_film"):
     """Palette film = color film chemistry, opened by its palette pigment."""
     steps = [("deploy", opener), ("deploy", "minecraft:dried_kelp")]
     layers = list(COLOR_LAYERS)
     if extra_after_first:  # insert a second pigment after the first layer's press
         layers[2:2] = [("deploy", extra_after_first)]
-    return seq("expanded_films", result, "create:golden_sheet", "incomplete_color_film",
+    return seq("expanded_films", result, "create:golden_sheet", transitional,
                steps + layers + COLOR_FINISH)
 
 
@@ -133,13 +138,17 @@ RECIPES = [
     ]),
     # --- Color film ---
     seq("base", "exposure:color_film", "create:golden_sheet", "incomplete_color_film",
-        [("deploy", "minecraft:dried_kelp")] + COLOR_LAYERS + COLOR_FINISH),
+        [("deploy", "minecraft:dried_kelp"),
+         ("deploy", "minecraft:lapis_lazuli"),
+         ("fill", "minecraft:water", "splash"), ("press",)
+         ] + COLOR_FINISH),
+    # --- High-sensitivity color film: prismarine first, plus a Night Vision sensitizer ---
     seq("base", "exposure:high_sensitivity_color_film", "create:golden_sheet",
         "incomplete_high_sensitivity_color_film", [
         ("deploy", "minecraft:prismarine_crystals"),  # distinguishing first step
         ("deploy", "minecraft:dried_kelp"),
-        ("fill", "minecraft:swiftness"), ("press",),
-        ("fill", "minecraft:poison"), ("press",),
+        ("fill", "minecraft:swiftness"),
+        ("fill", "minecraft:poison"),
         ("fill", "minecraft:weakness"),
         ("fill", "minecraft:night_vision"),     # low-light sensitizer
         ("press",),
@@ -164,24 +173,27 @@ RECIPES = [
     mech("base", "exposure:interplanar_projector", [
         "  B  ",
         " PTP ",
-        "BTETB",
-        " PTP ",
+        "BRERB",
+        " PRP ",
         "  B  ",
     ], {"B": "create:brass_sheet", "P": "minecraft:tinted_glass",
-        "T": "create:electron_tube", "E": "minecraft:ender_eye"}),
+        "T": "create:electron_tube","R": "minecraft:redstone", "E": "minecraft:ender_eye"}),
 
     # ============================================================ EXPOSURE EXTRAS (off by default)
-    compact("exposure_extras", "exposure:album", ["minecraft:writable_book", "minecraft:phantom_membrane"]),
+    compact("exposure_extras", "exposure:album", ["minecraft:writable_book", "minecraft:phantom_membrane"]),# ALBUM
+    # --- Photograph frame: 4 planks + 4 sticks + 1 item frame (vanilla) ---
     compact("exposure_extras", "exposure:photograph_frame",
             ["minecraft:item_frame"] + ["#minecraft:planks"] * 4 + ["minecraft:stick"] * 4),
+    # --- Glass photograph frame: 4 planks + 4 sticks + 1 glass pane (vanilla) ---
     compact("exposure_extras", "exposure:glass_photograph_frame",
             ["exposure:photograph_frame"] + ["minecraft:glass_pane"] * 4),
+    # --- Lightbox: 4 planks + 1 iron trapdoor + 1 redstone torch (vanilla) ---
     compact("exposure_extras", "exposure:lightroom",
             ["minecraft:iron_trapdoor", "minecraft:redstone_torch"] + ["#minecraft:planks"] * 4),
 
     # ============================================================ EXPOSURE EXPANDED: films (on by default if installed)
     seq("expanded_films", "exposure_expanded:hicap_black_and_white_film", "create:iron_sheet",
-        "incomplete_black_and_white_film", [
+        "incomplete_expanded_film", [
         ("deploy", "minecraft:dried_kelp_block"),   # distinguishing first step (high capacity)
         ("deploy", "minecraft:dried_kelp_block"),
         ("deploy", "minecraft:bone_meal"),
@@ -195,7 +207,7 @@ RECIPES = [
         [("deploy", "minecraft:dried_kelp_block"), ("deploy", "minecraft:dried_kelp_block")]
         + COLOR_LAYERS + COLOR_FINISH),
     seq("expanded_films", "exposure_expanded:hires_black_and_white_film", "create:iron_sheet",
-        "incomplete_black_and_white_film", [
+        "incomplete_expanded_film", [
         ("deploy", "minecraft:redstone"),           # distinguishing first step (fine grain)
         ("deploy", "minecraft:dried_kelp"),
         ("deploy", "minecraft:bone_meal"),

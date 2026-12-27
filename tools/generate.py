@@ -134,6 +134,10 @@ def mixing_json(t, r):
 BUILDERS = {"sequenced": sequenced_json, "mechanical": mechanical_json,
             "compacting": compacting_json, "mixing": mixing_json}
 
+EXPANDED_ITEMS = {
+    "incomplete_expanded_film",
+    "incomplete_expanded_vanity_film",
+}
 
 # ---------------------------------------------------------------- validation
 
@@ -218,6 +222,15 @@ def build_target(t):
         ns, path = r["result"].split(":")
         base = "" if r["group"] == "base" else f"resourcepacks/{r['group']}/"
         files[f"{base}data/{ns}/{t['recipe_dir']}/{path}.json"] = dump(BUILDERS[r["kind"]](t, r)).encode()
+
+    # Skip Create import especials recipes from Exposure (like component_transferring)
+    # in Mechanical Crafters or automatic assemblers.
+    files["data/create/tags/recipe_serializer/automation_ignore.json"] = dump({
+        "replace": False,
+        "values": [
+            "exposure:component_transferring"
+        ]
+    }).encode()
 
     for group, (_, title) in spec.GROUPS.items():
         if group == "base":

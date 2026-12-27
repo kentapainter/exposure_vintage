@@ -14,7 +14,7 @@
       "type": "create:deploying",
       "ingredients": [
         {
-          "item": "exposurevintage:incomplete_color_film"
+          "item": "exposurevintage:incomplete_expanded_vanity_film"
         },
         {
           "item": "minecraft:cyan_dye"
@@ -22,7 +22,7 @@
       ],
       "results": [
         {
-          "id": "exposurevintage:incomplete_color_film"
+          "id": "exposurevintage:incomplete_expanded_vanity_film"
         }
       ]
     },
@@ -30,7 +30,7 @@
       "type": "create:deploying",
       "ingredients": [
         {
-          "item": "exposurevintage:incomplete_color_film"
+          "item": "exposurevintage:incomplete_expanded_vanity_film"
         },
         {
           "item": "minecraft:dried_kelp"
@@ -38,7 +38,7 @@
       ],
       "results": [
         {
-          "id": "exposurevintage:incomplete_color_film"
+          "id": "exposurevintage:incomplete_expanded_vanity_film"
         }
       ]
     },
@@ -46,7 +46,7 @@
       "type": "create:filling",
       "ingredients": [
         {
-          "item": "exposurevintage:incomplete_color_film"
+          "item": "exposurevintage:incomplete_expanded_vanity_film"
         },
         {
           "type": "neoforge:components",
@@ -62,36 +62,7 @@
       ],
       "results": [
         {
-          "id": "exposurevintage:incomplete_color_film"
-        }
-      ]
-    },
-    {
-      "type": "create:pressing",
-      "ingredients": [
-        {
-          "item": "exposurevintage:incomplete_color_film"
-        }
-      ],
-      "results": [
-        {
-          "id": "exposurevintage:incomplete_color_film"
-        }
-      ]
-    },
-    {
-      "type": "create:deploying",
-      "ingredients": [
-        {
-          "item": "exposurevintage:incomplete_color_film"
-        },
-        {
-          "item": "minecraft:magenta_dye"
-        }
-      ],
-      "results": [
-        {
-          "id": "exposurevintage:incomplete_color_film"
+          "id": "exposurevintage:incomplete_expanded_vanity_film"
         }
       ]
     },
@@ -99,7 +70,7 @@
       "type": "create:filling",
       "ingredients": [
         {
-          "item": "exposurevintage:incomplete_color_film"
+          "item": "exposurevintage:incomplete_expanded_vanity_film"
         },
         {
           "type": "neoforge:components",
@@ -115,20 +86,23 @@
       ],
       "results": [
         {
-          "id": "exposurevintage:incomplete_color_film"
+          "id": "exposurevintage:incomplete_expanded_vanity_film"
         }
       ]
     },
     {
-      "type": "create:pressing",
+      "type": "create:deploying",
       "ingredients": [
         {
-          "item": "exposurevintage:incomplete_color_film"
+          "item": "exposurevintage:incomplete_expanded_vanity_film"
+        },
+        {
+          "item": "minecraft:magenta_dye"
         }
       ],
       "results": [
         {
-          "id": "exposurevintage:incomplete_color_film"
+          "id": "exposurevintage:incomplete_expanded_vanity_film"
         }
       ]
     },
@@ -136,7 +110,7 @@
       "type": "create:filling",
       "ingredients": [
         {
-          "item": "exposurevintage:incomplete_color_film"
+          "item": "exposurevintage:incomplete_expanded_vanity_film"
         },
         {
           "type": "neoforge:components",
@@ -152,7 +126,7 @@
       ],
       "results": [
         {
-          "id": "exposurevintage:incomplete_color_film"
+          "id": "exposurevintage:incomplete_expanded_vanity_film"
         }
       ]
     },
@@ -160,12 +134,12 @@
       "type": "create:pressing",
       "ingredients": [
         {
-          "item": "exposurevintage:incomplete_color_film"
+          "item": "exposurevintage:incomplete_expanded_vanity_film"
         }
       ],
       "results": [
         {
-          "id": "exposurevintage:incomplete_color_film"
+          "id": "exposurevintage:incomplete_expanded_vanity_film"
         }
       ]
     },
@@ -173,12 +147,12 @@
       "type": "create:cutting",
       "ingredients": [
         {
-          "item": "exposurevintage:incomplete_color_film"
+          "item": "exposurevintage:incomplete_expanded_vanity_film"
         }
       ],
       "results": [
         {
-          "id": "exposurevintage:incomplete_color_film"
+          "id": "exposurevintage:incomplete_expanded_vanity_film"
         }
       ]
     },
@@ -186,7 +160,7 @@
       "type": "create:deploying",
       "ingredients": [
         {
-          "item": "exposurevintage:incomplete_color_film"
+          "item": "exposurevintage:incomplete_expanded_vanity_film"
         },
         {
           "item": "minecraft:lapis_lazuli"
@@ -194,7 +168,7 @@
       ],
       "results": [
         {
-          "id": "exposurevintage:incomplete_color_film"
+          "id": "exposurevintage:incomplete_expanded_vanity_film"
         }
       ]
     },
@@ -202,7 +176,7 @@
       "type": "create:deploying",
       "ingredients": [
         {
-          "item": "exposurevintage:incomplete_color_film"
+          "item": "exposurevintage:incomplete_expanded_vanity_film"
         },
         {
           "item": "minecraft:gold_nugget"
@@ -210,12 +184,12 @@
       ],
       "results": [
         {
-          "id": "exposurevintage:incomplete_color_film"
+          "id": "exposurevintage:incomplete_expanded_vanity_film"
         }
       ]
     }
   ],
   "transitional_item": {
-    "id": "exposurevintage:incomplete_color_film"
+    "id": "exposurevintage:incomplete_expanded_vanity_film"
   }
 }

@@ -19,6 +19,8 @@ public class ModItems {
     public static final DeferredItem<Item> INCOMPLETE_CAMERA = incomplete("incomplete_camera");
     public static final DeferredItem<Item> INCOMPLETE_LENS = incomplete("incomplete_lens");
     public static final DeferredItem<Item> INCOMPLETE_INSTANT_CAMERA = incomplete("incomplete_instant_camera");
+    public static final DeferredItem<Item> INCOMPLETE_EXPANDED_FILM = incomplete("incomplete_expanded_film");
+    public static final DeferredItem<Item> INCOMPLETE_EXPANDED_VANITY_FILM = incomplete("incomplete_expanded_vanity_film");
 
     private static DeferredItem<Item> incomplete(String name) {
         return ITEMS.register(name, () -> new SequencedAssemblyItem(new Item.Properties()));

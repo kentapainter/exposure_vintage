@@ -6,51 +6,33 @@
   "overrides": [
     {
       "predicate": {
-        "exposurevintage:progress": 0.1061
+        "exposurevintage:progress": 0.1617
       },
       "model": "exposurevintage:item/incomplete_color_film_1"
     },
     {
       "predicate": {
-        "exposurevintage:progress": 0.2172
+        "exposurevintage:progress": 0.3283
       },
       "model": "exposurevintage:item/incomplete_color_film_2"
     },
     {
       "predicate": {
-        "exposurevintage:progress": 0.3283
+        "exposurevintage:progress": 0.495
       },
       "model": "exposurevintage:item/incomplete_color_film_3"
     },
     {
       "predicate": {
-        "exposurevintage:progress": 0.4394
+        "exposurevintage:progress": 0.6617
       },
       "model": "exposurevintage:item/incomplete_color_film_4"
     },
     {
       "predicate": {
-        "exposurevintage:progress": 0.5506
+        "exposurevintage:progress": 0.8283
       },
       "model": "exposurevintage:item/incomplete_color_film_5"
-    },
-    {
-      "predicate": {
-        "exposurevintage:progress": 0.6617
-      },
-      "model": "exposurevintage:item/incomplete_color_film_6"
-    },
-    {
-      "predicate": {
-        "exposurevintage:progress": 0.7728
-      },
-      "model": "exposurevintage:item/incomplete_color_film_7"
-    },
-    {
-      "predicate": {
-        "exposurevintage:progress": 0.8839
-      },
-      "model": "exposurevintage:item/incomplete_color_film_8"
     }
   ]
 }

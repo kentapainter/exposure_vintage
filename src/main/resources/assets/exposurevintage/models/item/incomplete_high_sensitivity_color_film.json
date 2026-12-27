@@ -6,63 +6,51 @@
   "overrides": [
     {
       "predicate": {
-        "exposurevintage:progress": 0.0859
+        "exposurevintage:progress": 0.1061
       },
       "model": "exposurevintage:item/incomplete_high_sensitivity_color_film_1"
     },
     {
       "predicate": {
-        "exposurevintage:progress": 0.1768
+        "exposurevintage:progress": 0.2172
       },
       "model": "exposurevintage:item/incomplete_high_sensitivity_color_film_2"
     },
     {
       "predicate": {
-        "exposurevintage:progress": 0.2677
+        "exposurevintage:progress": 0.3283
       },
       "model": "exposurevintage:item/incomplete_high_sensitivity_color_film_3"
     },
     {
       "predicate": {
-        "exposurevintage:progress": 0.3586
+        "exposurevintage:progress": 0.4394
       },
       "model": "exposurevintage:item/incomplete_high_sensitivity_color_film_4"
     },
     {
       "predicate": {
-        "exposurevintage:progress": 0.4495
+        "exposurevintage:progress": 0.5506
       },
       "model": "exposurevintage:item/incomplete_high_sensitivity_color_film_5"
     },
     {
       "predicate": {
-        "exposurevintage:progress": 0.5405
+        "exposurevintage:progress": 0.6617
       },
       "model": "exposurevintage:item/incomplete_high_sensitivity_color_film_6"
     },
     {
       "predicate": {
-        "exposurevintage:progress": 0.6314
+        "exposurevintage:progress": 0.7728
       },
       "model": "exposurevintage:item/incomplete_high_sensitivity_color_film_7"
     },
     {
       "predicate": {
-        "exposurevintage:progress": 0.7223
+        "exposurevintage:progress": 0.8839
       },
       "model": "exposurevintage:item/incomplete_high_sensitivity_color_film_8"
-    },
-    {
-      "predicate": {
-        "exposurevintage:progress": 0.8132
-      },
-      "model": "exposurevintage:item/incomplete_high_sensitivity_color_film_9"
-    },
-    {
-      "predicate": {
-        "exposurevintage:progress": 0.9041
-      },
-      "model": "exposurevintage:item/incomplete_high_sensitivity_color_film_10"
     }
   ]
 }

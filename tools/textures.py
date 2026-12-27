@@ -214,6 +214,51 @@ def open_canister(name, metal):
 def film_stages(name):
     hs = "high_sensitivity" in name
     final = name.removeprefix("incomplete_")
+    if name == "incomplete_color_film":
+        metal, film = GOLD, FILM_COLOR
+        return [
+            color_sheet(metal, False, 0),               #_0 kelp base
+            color_sheet(metal, False, 0, SWIFTNESS),    #_1 swiftness wet
+            color_sheet(metal, False, 1),               #_2 swiftness pressed
+            color_sheet(metal, False, 1, WEAKNESS),     #_3 weakness wet / mid
+            film_roll(film, False),                     #_4 rolled up
+            open_canister(final, metal),                #_5 canister
+        ]
+    if name == "incomplete_high_sensitivity_color_film":
+        metal, film = GOLD, FILM_COLOR
+        return [
+            color_sheet(metal, True, -1),               # _0: crystals on the base
+            color_sheet(metal, True, 0),                # _1: dried kelp base
+            color_sheet(metal, True, 0, SWIFTNESS),     # _2: swiftness wet
+            color_sheet(metal, True, 1, POISON),        # _3: poison wet
+            color_sheet(metal, True, 2, WEAKNESS),      # _4: weakness wet
+            color_sheet(metal, True, 2, NIGHT_VISION),  # _5: sensitizer night_vision
+            color_sheet(metal, True, 3),                # _6: pressed
+            film_roll(film, True),                      # _7: rolled up
+            open_canister(final, metal),                # _8: open canister
+        ]
+    if name == "incomplete_expanded_film":
+        return [
+            
+            color_sheet(IRON, False, 0),#_1 kelp
+            color_sheet(IRON, False, 0),#_2 bone meal
+            color_sheet(IRON, False, 1, SWIFTNESS),#_3 swiftness wet
+            color_sheet(IRON, False, 1),#_4 pressed
+            color_sheet(IRON, False, 2),#_5 cut
+            film_roll(FILM_BW, False),#_6 rolled up
+        ]
+    if name == "incomplete_expanded_vanity_film":
+        return [
+            color_sheet(GOLD, False, 0),#_0 dye
+            color_sheet(GOLD, False, 0),#_1 kelp
+            color_sheet(GOLD, False, 1, SWIFTNESS),#_2 swiftness wet
+            color_sheet(GOLD, False, 2, POISON),#_3 poison wet
+            color_sheet(GOLD, False, 2, WEAKNESS),#_4 weakness wet
+            color_sheet(GOLD, False, 3),#_5 pressed
+            film_roll(FILM_COLOR, False),#_6 rolled up
+            open_canister("color_film", GOLD),#_7 lapis
+        ]
+
     if "color" in name:
         metal, film = GOLD, FILM_COLOR
         s = [color_sheet(metal, hs, -1)] if hs else []
