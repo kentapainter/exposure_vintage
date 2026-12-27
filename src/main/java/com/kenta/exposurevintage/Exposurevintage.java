@@ -23,12 +23,12 @@ public class Exposurevintage {
     public Exposurevintage(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(RecipePacks::onAddPackFinders); // <-- FALTABA ESTA LÍNEA
 
-        // 1. Al guardar cambios en la pantalla de configuración (ModBus)
+        // 1. Al guardar cambios en la pantalla de configuración (con mundo abierto: recarga = true)
 modEventBus.addListener((net.neoforged.fml.event.config.ModConfigEvent.Reloading event) -> {
     if (event.getConfig().getSpec() == Config.SPEC) {
         var server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
         if (server != null) {
-            server.execute(() -> RecipePacks.syncPacksWithConfig(server));
+            server.execute(() -> RecipePacks.syncPacksWithConfig(server, true));
         }
     }
 });
@@ -36,7 +36,7 @@ modEventBus.addListener((net.neoforged.fml.event.config.ModConfigEvent.Reloading
 // 2. Al cargar un mundo nuevo o existente (GameBus)
 net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
     (net.neoforged.neoforge.event.server.ServerAboutToStartEvent event) -> {
-        RecipePacks.syncPacksWithConfig(event.getServer());
+        RecipePacks.syncPacksWithConfig(event.getServer(), false); // <-- reload = false, no recarga de recursos al iniciar el servidor
     }
 );
 

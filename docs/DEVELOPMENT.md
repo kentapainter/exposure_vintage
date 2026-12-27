@@ -8,9 +8,9 @@ compacting, mixing). Potions stand in for the photographic chemistry. Create and
 
 ## Targets
 
-| Folder | Minecraft | Loader | Exposure | Create | Expanded | Polaroid |
-|---|---|---|---|---|---|---|
-| `neoforge-1.21.1/` | 1.21.1 | NeoForge 21.1.x | 1.9.x | 6.0.7+ | 1.0.1 | 1.1.6 |
+| Minecraft | Loader | Exposure | Create | Expanded | Polaroid |
+|---|---|---|---|---|---|
+| 1.21.1 | NeoForge 21.1.x | 1.9.x | 6.0.7+ | 1.0.1 | 1.1.6 |
 
 Fabric is intentionally not supported (Create has no official 1.21.1 Fabric release, and Exposure's own Create
 integration is NeoForge only because... i use it).
@@ -23,20 +23,19 @@ tools/generate.py      spec -> per-target recipe JSON, packs, models, lang, text
 tools/textures.py      procedural pixel art for the incomplete items (one sprite per assembly stage)
 tools/exposure_ref.py  Exposure / Exposure: Polaroid sprites the art is derived from (MIT, mortuusars)
 tools/branding.py      mod icon and README banner (docs/, plus icon.png)
-neoforge-1.21.1/       ModDevGradle project (Java 21)
 ```
 
 ## How replacement works
 
 Every recipe ships at the same id as the recipe it replaces (`exposure:camera`, `exposure_expanded:nes_film`, ...).
 
-- **Base group**: normal mod data, always active. Both mods declare `ordering="AFTER"` on Exposure and Create so this
+- **Base group**: normal mod data, always active. The mod declares `ordering="AFTER"` on Exposure and Create so this
   mod's data loads last and wins.
 - **Optional groups**: built-in data packs under `resourcepacks/<group>/` in the jar. `RecipePacks.java` force-enables
   them as top-priority data packs when the config asks. A group that is off leaves the original recipe untouched.
   Expanded groups are only registered when `exposure_expanded` is loaded.
 
-## Config (`config/exposure_create-common.toml`, restart required)
+## Config (`config/exposurevintage-common.toml`, not restart required via the mod setting screen)
 
 ```toml
 convertAllRecipes = false   # master switch: every group below on (Expanded ones only if installed)
@@ -88,7 +87,7 @@ data-carrying recipe types, which Create steps cannot reproduce without a mixin.
 
 ## KubeJS
 
-Recipes are plain JSON, so `ServerEvents.recipes` scripts can remove, replace and edit them on both targets.
+Recipes are plain JSON, so `ServerEvents.recipes` scripts can remove, replace and edit them on NeoForge 1.21.1.
 
 - On 1.21.1 potion fluids must use `neoforge:components`, not Create's deprecated `fluid_stack`. Create still parses
   `fluid_stack`, but KubeJS rejects it: players get "KubeJS errors found" and script edits to those recipes are
@@ -110,9 +109,9 @@ python tools/generate.py --check   # CI: fail if generated files are stale
 Everything generated (`data/`, `resourcepacks/`, item models and textures) is committed; do not hand-edit it, the
 generator wipes and rewrites those folders.
 
-Adding an incomplete item: add it to `INCOMPLETE_ITEMS` in the spec, add `incomplete("...")` to both `ModItems.java`
-files, and run the generator (it checks the Java and spec agree). Adding a group: add it to `GROUPS`, to both
-`RecipePacks.java` lists, and to both `Config.java` files.
+Adding an incomplete item: add it to `INCOMPLETE_ITEMS` in the spec, add `incomplete("...")` to `ModItems.java`
+file, and run the generator (it checks the Java and spec agree). Adding a group: add it to `GROUPS`, to
+`RecipePacks.java` lists, and to `Config.java` file.
 
 ## Building
 
@@ -122,12 +121,12 @@ cd neoforge-1.21.1 && ./gradlew build
 
 ## Incomplete item art
 
-The incomplete items change sprite as the assembly advances (44 sprites over seven items). `tools/textures.py` draws
+The incomplete items change sprite as the assembly advances (53 sprites over seven items). `tools/textures.py` draws
 them in code, in Exposure's palette, and cuts the late stages out of the finished Exposure sprites so they line up
 with the result. Each item's stage list follows its base recipe step by step; recipes sharing the item with a
 different step count spread over the same sprites.
 
-`ExposurevintageClient.java` exposes Create's assembly progress as the `exposure_create:progress` item property and the
+`ExposurevintageClient.java` exposes Create's assembly progress as the `exposurevintage:progress` item property and the
 generated item models switch stage on it. To change the art, edit `tools/textures.py`, preview with
 `python tools/textures.py preview.png`, then run the generator.
 

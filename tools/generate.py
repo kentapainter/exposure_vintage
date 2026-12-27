@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate every data/asset file for both mod targets from spec/recipes.py.
+Generate every data/asset file for NeoForge 1.21.1 from spec/recipes.py.
 
     python tools/generate.py            # write files
     python tools/generate.py --check    # write nothing, fail if generated files are out of date
@@ -20,37 +20,33 @@ sys.path.insert(0, str(ROOT / "spec"))
 import recipes as spec  # noqa: E402
 import textures as art  # noqa: E402
 
-# 1.20.1 Create (6.0.x Forge) uses the legacy JSON dialect, 1.21.1 uses the codec-based one.
-TARGETS = {
-    "neoforge-1.21.1": {"recipe_dir": "recipe", "legacy": False, "pack_format": 34},
-}
+TARGET_NAME = "neoforge-1.21.1"
+RECIPE_DIR = "recipe"
+PACK_FORMAT = 34
 
-FLUID_AMOUNT_MB = 250  # one bottle on Forge / NeoForge
+FLUID_AMOUNT_MB = 250  # one bottle on NeoForge
 JAVA_PKG = "src/main/java/com/kenta/exposurevintage"
 
 
-# ---------------------------------------------------------------- JSON dialect helpers
+# ---------------------------------------------------------------- JSON helpers
 
-def item_stack(t, item_id, count=None):
+def item_stack(item_id, count=None):
     """A result / output stack."""
-    out = {"item": item_id} if t["legacy"] else {"id": item_id}
+    out = {"id": item_id}
     if count and count > 1:
         out["count"] = count
     return out
 
 
 def ingredient(spec_str):
-    """'ns:item' -> {"item"}, '#ns:tag' -> {"tag"} (identical in both dialects)."""
+    """'ns:item' -> {"item"}, '#ns:tag' -> {"tag"}."""
     if spec_str.startswith("#"):
         return {"tag": spec_str[1:]}
     return {"item": spec_str}
 
 
-def potion_fluid(t, potion_id, bottles=None, bottle="regular"):
+def potion_fluid(potion_id, bottles=None, bottle="regular"):
     amount = FLUID_AMOUNT_MB * (bottles or spec.FILL_BOTTLES)
-    if t["legacy"]:
-        return {"fluid": "create:potion", "amount": amount,
-                "nbt": {"Potion": potion_id, "Bottle": bottle.upper()}}
     # Not Create's "fluid_stack": that is a deprecated fallback which only Create parses, and KubeJS rejects it.
     return {
         "type": "neoforge:components",
@@ -62,82 +58,80 @@ def potion_fluid(t, potion_id, bottles=None, bottle="regular"):
         },
     }
 
-def step_json(t, step, transitional_id):
+
+def step_json(step, transitional_id):
     kind = step[0]
     held = {"item": transitional_id}
-    out = [item_stack(t, transitional_id)]
+    out = [item_stack(transitional_id)]
     if kind == "deploy":
         return {"type": "create:deploying", "ingredients": [held, {"item": step[1]}], "results": out}
     if kind == "deploy_tag":
         return {"type": "create:deploying", "ingredients": [held, {"tag": step[1]}], "results": out}
     if kind == "fill":
         bottle = step[2] if len(step) > 2 else "regular"
-        return {"type": "create:filling", "ingredients": [held, potion_fluid(t, step[1], bottle=bottle)], "results": out}
+        return {"type": "create:filling", "ingredients": [held, potion_fluid(step[1], bottle=bottle)], "results": out}
     if kind == "press":
         return {"type": "create:pressing", "ingredients": [held], "results": out}
     if kind == "cut":
         return {"type": "create:cutting", "ingredients": [held], "results": out}
     raise ValueError(f"unknown step kind: {kind}")
 
-def water_fluid(t):
+
+def water_fluid():
     amount = FLUID_AMOUNT_MB * spec.MIXING_FLUID_BOTTLES
-    if t["legacy"]:
-        return {"fluid": "minecraft:water", "amount": amount}
     return {"type": "neoforge:single", "fluid": "minecraft:water", "amount": amount}
 
 
 # ---------------------------------------------------------------- recipe builders
 
-def sequenced_json(t, r):
+def sequenced_json(r):
     transitional_id = f"{spec.MOD_ID}:{r['transitional']}"
-    body = {
+    return {
         "type": "create:sequenced_assembly",
         "ingredient": {"item": r["start"]},
         "loops": 1,
-        "results": [item_stack(t, r["result"])],
-        "sequence": [step_json(t, s, transitional_id) for s in r["steps"]],
+        "results": [item_stack(r["result"])],
+        "sequence": [step_json(s, transitional_id) for s in r["steps"]],
+        "transitional_item": item_stack(transitional_id),
     }
-    body["transitionalItem" if t["legacy"] else "transitional_item"] = item_stack(t, transitional_id)
-    return body
 
 
-def mechanical_json(t, r):
-    body = {
+def mechanical_json(r):
+    return {
         "type": "create:mechanical_crafting",
         "key": {k: ingredient(v) for k, v in r["key"].items()},
         "pattern": r["pattern"],
-        "result": item_stack(t, r["result"]),
+        "result": item_stack(r["result"]),
+        "accept_mirrored": True,
     }
-    body["acceptMirrored" if t["legacy"] else "accept_mirrored"] = True
-    return body
 
 
-def compacting_json(t, r):
+def compacting_json(r):
     return {
         "type": "create:compacting",
         "ingredients": [ingredient(i) for i in r["ingredients"]],
-        "results": [item_stack(t, r["result"])],
+        "results": [item_stack(r["result"])],
     }
 
 
-def mixing_json(t, r):
+def mixing_json(r):
     ings = [ingredient(i) for i in r["ingredients"]]
     for f in r["fluids"]:
-        ings.append(water_fluid(t) if f == "water" else potion_fluid(t, f, spec.MIXING_FLUID_BOTTLES))
+        ings.append(water_fluid() if f == "water" else potion_fluid(f, spec.MIXING_FLUID_BOTTLES))
     return {
         "type": "create:mixing",
         "ingredients": ings,
-        "results": [item_stack(t, r["result"], r["count"])],
+        "results": [item_stack(r["result"], r["count"])],
     }
 
 
-BUILDERS = {"sequenced": sequenced_json, "mechanical": mechanical_json,
-            "compacting": compacting_json, "mixing": mixing_json}
-
-EXPANDED_ITEMS = {
-    "incomplete_expanded_film",
-    "incomplete_expanded_vanity_film",
+BUILDERS = {
+    "sequenced": sequenced_json,
+    "mechanical": mechanical_json,
+    "compacting": compacting_json,
+    "mixing": mixing_json,
 }
+
 
 # ---------------------------------------------------------------- validation
 
@@ -182,29 +176,28 @@ def validate():
 
     # Java must register exactly the same incomplete items / recipe groups as the spec.
     optional_groups = {g for g in spec.GROUPS if g != "base"}
-    for name in TARGETS:
-        java_dir = ROOT / JAVA_PKG
-        items = (java_dir / "ModItems.java").read_text(encoding="utf-8")
-        registered = set(re.findall(r'incomplete\("([a-z0-9_]+)"\)', items))
-        if registered != set(spec.INCOMPLETE_ITEMS):
+    java_dir = ROOT / JAVA_PKG
+    items = (java_dir / "ModItems.java").read_text(encoding="utf-8")
+    registered = set(re.findall(r'incomplete\("([a-z0-9_]+)"\)', items))
+    if registered != set(spec.INCOMPLETE_ITEMS):
+        raise SystemExit(
+            f"{TARGET_NAME}/ModItems.java out of sync with INCOMPLETE_ITEMS: "
+            f"missing {sorted(set(spec.INCOMPLETE_ITEMS) - registered)}, "
+            f"extra {sorted(registered - set(spec.INCOMPLETE_ITEMS))}")
+    packs_file = java_dir / "RecipePacks.java"
+    if packs_file.exists():
+        groups = set(re.findall(r'new Group\("([a-z0-9_]+)"', packs_file.read_text(encoding="utf-8")))
+        if groups != optional_groups:
             raise SystemExit(
-                f"{name}/ModItems.java out of sync with INCOMPLETE_ITEMS: "
-                f"missing {sorted(set(spec.INCOMPLETE_ITEMS) - registered)}, "
-                f"extra {sorted(registered - set(spec.INCOMPLETE_ITEMS))}")
-        packs_file = java_dir / "RecipePacks.java"
-        if packs_file.exists():
-            groups = set(re.findall(r'new Group\("([a-z0-9_]+)"', packs_file.read_text(encoding="utf-8")))
-            if groups != optional_groups:
-                raise SystemExit(
-                    f"{name}/RecipePacks.java out of sync with GROUPS: "
-                    f"missing {sorted(optional_groups - groups)}, extra {sorted(groups - optional_groups)}")
-            text = packs_file.read_text(encoding="utf-8")
-            for g in optional_groups:
-                want = spec.GROUPS[g][0]
-                m = re.search(rf'new Group\("{g}",\s*"[^"]*",\s*List\.of\(([^)]*)\)', text)
-                have = re.findall(r'"([a-z0-9_]+)"', m.group(1)) if m else None
-                if have != want:
-                    raise SystemExit(f"{name}/RecipePacks.java: group {g} required mods {have} != spec {want}")
+                f"{TARGET_NAME}/RecipePacks.java out of sync with GROUPS: "
+                f"missing {sorted(optional_groups - groups)}, extra {sorted(groups - optional_groups)}")
+        text = packs_file.read_text(encoding="utf-8")
+        for g in optional_groups:
+            want = spec.GROUPS[g][0]
+            m = re.search(rf'new Group\("{g}",\s*"[^"]*",\s*List\.of\(([^)]*)\)', text)
+            have = re.findall(r'"([a-z0-9_]+)"', m.group(1)) if m else None
+            if have != want:
+                raise SystemExit(f"{TARGET_NAME}/RecipePacks.java: group {g} required mods {have} != spec {want}")
 
 
 # ---------------------------------------------------------------- output
@@ -213,15 +206,15 @@ def dump(obj):
     return json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
 
 
-def build_target(t):
-    """Return {relative_path: bytes} for one target (everything except textures)."""
+def build_target():
+    """Return {relative_path: bytes} for NeoForge 1.21.1 (everything except textures)."""
     files = {}
     mod = spec.MOD_ID
 
     for r in spec.RECIPES:
         ns, path = r["result"].split(":")
         base = "" if r["group"] == "base" else f"resourcepacks/{r['group']}/"
-        files[f"{base}data/{ns}/{t['recipe_dir']}/{path}.json"] = dump(BUILDERS[r["kind"]](t, r)).encode()
+        files[f"{base}data/{ns}/{RECIPE_DIR}/{path}.json"] = dump(BUILDERS[r["kind"]](r)).encode()
 
     # Skip Create import especials recipes from Exposure (like component_transferring)
     # in Mechanical Crafters or automatic assemblers.
@@ -231,6 +224,7 @@ def build_target(t):
             "exposure:component_transferring"
         ]
     }).encode()
+
     CONFIG_EN_US = {
     "exposurevintage.configuration.title": "Exposure Vintage Configuration",
     "exposurevintage.configuration.section.exposurevintage.common.toml.title": "Common Configuration",
@@ -254,13 +248,11 @@ def build_target(t):
     "exposurevintage.configuration.exposure.extras": "Exposure Extras",
     "exposurevintage.configuration.exposure.extras.tooltip": "Albums, photograph frames, and lightrooms get Create compacting recipes",
     }
-
     for group, (_, title) in spec.GROUPS.items():
         if group == "base":
             continue
         files[f"resourcepacks/{group}/pack.mcmeta"] = dump(
-            {"pack": {"description": title, "pack_format": t["pack_format"]}}).encode()
-
+            {"pack": {"description": title, "pack_format": PACK_FORMAT}}).encode()
     en_us = {f"item.{mod}.{k}": v for k, v in spec.INCOMPLETE_ITEMS.items()}
     en_us.update(CONFIG_EN_US)
     files[f"assets/{mod}/lang/en_us.json"] = dump(en_us).encode()
@@ -274,11 +266,12 @@ def build_target(t):
                 model["overrides"] = [
                     # Nudged down so a progress of exactly i / count never lands on the wrong side.
                     {"predicate": {f"{mod}:progress": round(j / count - 0.005, 4)}, "model": f"{mod}:item/{k}_{j}"}
-                    for j in range(1, count)]
+                    for j in range(1, count)
+                ]
             files[f"assets/{mod}/models/item/{k if i == 0 else f'{k}_{i}'}.json"] = dump(model).encode()
 
     files["pack.mcmeta"] = dump(
-        {"pack": {"description": spec.GROUPS["base"][1], "pack_format": t["pack_format"]}}).encode()
+        {"pack": {"description": spec.GROUPS["base"][1], "pack_format": PACK_FORMAT}}).encode()
     return files
 
 
@@ -309,7 +302,6 @@ def same_file(path, data):
 
     return Image.open(path).convert("RGBA").tobytes() == Image.open(io.BytesIO(data)).convert("RGBA").tobytes()
 
-
 # 100% generated: wiped and rewritten on every run, and --check rejects anything extra in them.
 GENERATED_DIRS = ("data", "resourcepacks", f"assets/{spec.MOD_ID}/models", f"assets/{spec.MOD_ID}/textures")
 
@@ -322,38 +314,33 @@ def main():
     validate()
     textures = build_textures()
     stale = []
-
-    for name, t in TARGETS.items():
-        res = ROOT / "src" / "main" / "resources"
-        files = build_target(t)
-        files.update(textures)
-
-        if args.check:
-            for p, data in files.items():
-                if not same_file(res / p, data):
-                    stale.append(f"{name}/{p}")
-            # Also catch leftovers: generated dirs must contain exactly the expected files.
-            for sub in GENERATED_DIRS:
-                root = res / sub
-                if root.exists():
-                    for f in root.rglob("*"):
-                        if f.is_file() and f.relative_to(res).as_posix() not in files:
-                            stale.append(f"{name}/{f.relative_to(res).as_posix()} (unexpected)")
-            continue
-
-        for sub in GENERATED_DIRS:
-            shutil.rmtree(res / sub, ignore_errors=True)
-        for p, data in files.items():
-            f = res / p
-            f.parent.mkdir(parents=True, exist_ok=True)
-            f.write_bytes(data)
-        print(f"{name}: wrote {len(files)} files")
-
+    res = ROOT / "src" / "main" / "resources"
+    files = build_target()
+    files.update(textures)
     if args.check:
+        for p, data in files.items():
+            if not same_file(res / p, data):
+                stale.append(f"{TARGET_NAME}/{p}")
+    # Also catch leftovers: generated dirs must contain exactly the expected files.
+        for sub in GENERATED_DIRS:
+            root = res / sub
+            if root.exists():
+                for f in root.rglob("*"):
+                    if f.is_file() and f.relative_to(res).as_posix() not in files:
+                        stale.append(f"{TARGET_NAME}/{f.relative_to(res).as_posix()} (unexpected)")
         if stale:
             print("OUT OF DATE (run python tools/generate.py):\n  " + "\n  ".join(stale))
             sys.exit(1)
         print("generated files are up to date")
+        return
+    
+    for sub in GENERATED_DIRS:
+        shutil.rmtree(res / sub, ignore_errors=True)
+    for p, data in files.items():
+        f = res / p
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(data)
+    print(f"{TARGET_NAME}: wrote {len(files)} files")
 
 
 if __name__ == "__main__":

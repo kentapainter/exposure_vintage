@@ -81,7 +81,7 @@ public class RecipePacks {
         }
     }
 
-    public static void syncPacksWithConfig(net.minecraft.server.MinecraftServer server) {
+    public static void syncPacksWithConfig(net.minecraft.server.MinecraftServer server, boolean reload) {
         var repo = server.getPackRepository();
         java.util.List<String> selected = new java.util.ArrayList<>(repo.getSelectedIds());
         boolean changed = false;
@@ -106,7 +106,8 @@ public class RecipePacks {
 
         if (changed) {
             repo.setSelected(selected);
-            server.reloadResources(selected);
+            if (reload){
+            server.reloadResources(selected);}
         }
     }
 }

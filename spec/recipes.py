@@ -1,9 +1,9 @@
 """
 Single source of truth for every recipe, recipe group and incomplete item in the mod.
 
-tools/generate.py turns this into per-target JSON (1.20.1 Forge, 1.21.1 NeoForge).
+tools/generate.py turns this into JSON for NeoForge 1.21.1.
 Edit recipes HERE, then re-run `python tools/generate.py`. Never hand-edit the generated
-files under <target>/src/main/resources/data, resourcepacks or generated assets.
+files under src/main/resources/data, resourcepacks or generated assets.
 
 GROUPS
     "base" is shipped as the mod's own data and is ALWAYS active.
@@ -27,7 +27,7 @@ MOD_ID = "exposurevintage"
 
 # Number of potion bottles consumed by every "fill" step.
 FILL_BOTTLES = 1
-# Fluid used by each mixing-recipe fluid input (one bottle's worth: 250 mB on Forge/NeoForge).
+# Fluid used by each mixing-recipe fluid input (one bottle's worth: 250 mB on NeoForge).
 MIXING_FLUID_BOTTLES = 1
 
 # group id -> (mods that must ALL be loaded for the group to register, human title).
@@ -37,7 +37,7 @@ GROUPS = {
     # main description for the mod pack.mcmeta
     "base": ([], "Exposure Vintage Recipes (base)\nBy§qKenta"),
 
-    # this lines control pack.mcmeta descriptions for the built-in data packs in resourcepacks/<group>/
+    # these lines control pack.mcmeta descriptions for the built-in data packs in resourcepacks/<group>/
     "exposure_extras": ([], "Exposure Vintage Recipes (extras)"),
     "expanded_films": (["exposure_expanded"], "Exposure Vintage Recipes (Expanded films)"),
     "expanded_lenses": (["exposure_expanded"], "Exposure Vintage Recipes (Expanded lenses)"),
@@ -177,10 +177,10 @@ RECIPES = [
         " PRP ",
         "  B  ",
     ], {"B": "create:brass_sheet", "P": "minecraft:tinted_glass",
-        "T": "create:electron_tube","R": "minecraft:redstone", "E": "minecraft:ender_eye"}),
+        "T": "create:electron_tube", "R": "minecraft:redstone", "E": "minecraft:ender_eye"}),
 
     # ============================================================ EXPOSURE EXTRAS (off by default)
-    compact("exposure_extras", "exposure:album", ["minecraft:writable_book", "minecraft:phantom_membrane"]),# ALBUM
+    compact("exposure_extras", "exposure:album", ["minecraft:writable_book", "minecraft:phantom_membrane"]),  # ALBUM
     # --- Photograph frame: 4 planks + 4 sticks + 1 item frame (vanilla) ---
     compact("exposure_extras", "exposure:photograph_frame",
             ["minecraft:item_frame"] + ["#minecraft:planks"] * 4 + ["minecraft:stick"] * 4),
@@ -191,95 +191,109 @@ RECIPES = [
     compact("exposure_extras", "exposure:lightroom",
             ["minecraft:iron_trapdoor", "minecraft:redstone_torch"] + ["#minecraft:planks"] * 4),
 
-    # ============================================================ EXPOSURE EXPANDED: films (on by default if installed)
-    seq("expanded_films", "exposure_expanded:hicap_black_and_white_film", "create:iron_sheet",
-        "incomplete_expanded_film", [
-        ("deploy", "minecraft:dried_kelp_block"),   # distinguishing first step (high capacity)
-        ("deploy", "minecraft:dried_kelp_block"),
-        ("deploy", "minecraft:bone_meal"),
-        ("fill", "minecraft:swiftness"),
-        ("press",),
-        ("cut",),
-        ("deploy", "minecraft:iron_nugget"),
-    ]),
-    seq("expanded_films", "exposure_expanded:hicap_color_film", "create:golden_sheet",
-        "incomplete_color_film",
-        [("deploy", "minecraft:dried_kelp_block"), ("deploy", "minecraft:dried_kelp_block")]
-        + COLOR_LAYERS + COLOR_FINISH),
-    seq("expanded_films", "exposure_expanded:hires_black_and_white_film", "create:iron_sheet",
-        "incomplete_expanded_film", [
-        ("deploy", "minecraft:redstone"),           # distinguishing first step (fine grain)
-        ("deploy", "minecraft:dried_kelp"),
-        ("deploy", "minecraft:bone_meal"),
-        ("fill", "minecraft:long_swiftness"),
-        ("press",),
-        ("cut",),
-        ("deploy", "minecraft:iron_nugget"),
-    ]),
-    seq("expanded_films", "exposure_expanded:hires_color_film", "create:golden_sheet",
-        "incomplete_color_film",
-        [("deploy", "minecraft:redstone"), ("deploy", "minecraft:dried_kelp")]
-        + LONG_COLOR_LAYERS + COLOR_FINISH),
-    vanity_film("exposure_expanded:gameboy_film", "minecraft:green_dye"),
-    vanity_film("exposure_expanded:cga_film", "minecraft:cyan_dye", extra_after_first="minecraft:magenta_dye"),
-    vanity_film("exposure_expanded:c64_film", "minecraft:emerald"),
-    vanity_film("exposure_expanded:nes_film", "minecraft:red_mushroom"),
+# ============================================================ EXPOSURE EXPANDED: films (on by default if installed)
+seq("expanded_films", "exposure_expanded:hicap_black_and_white_film", "create:iron_sheet",
+    "incomplete_expanded_film", [
+    ("deploy", "minecraft:dried_kelp_block"),   # distinguishing first step (high capacity)
+    ("deploy", "minecraft:dried_kelp_block"),
+    ("deploy", "minecraft:bone_meal"),
+    ("fill", "minecraft:swiftness"),
+    ("press",),
+    ("cut",),
+    ("deploy", "minecraft:iron_nugget"),
+]),
+seq("expanded_films", "exposure_expanded:hicap_color_film", "create:golden_sheet",
+    "incomplete_color_film",
+    [("deploy", "minecraft:dried_kelp_block"), ("deploy", "minecraft:dried_kelp_block")]
+    + COLOR_LAYERS + COLOR_FINISH),
 
-    # ============================================================ EXPOSURE EXPANDED: lenses (off by default)
-    seq("expanded_lenses", "exposure_expanded:telescopic_lens", "minecraft:spyglass", "incomplete_lens", [
-        ("deploy", "minecraft:amethyst_shard"),
-        ("deploy", "minecraft:amethyst_shard"),
-    ]),
-    seq("expanded_lenses", "exposure_expanded:panoramic_lens", "minecraft:spyglass", "incomplete_lens", [
-        ("press",),                                 # flatten wide; distinguishes it from the telescopic lens
-        ("deploy", "minecraft:amethyst_shard"),
-        ("deploy", "minecraft:amethyst_shard"),
-    ]),
+seq("expanded_films", "exposure_expanded:hires_black_and_white_film", "create:iron_sheet",
+    "incomplete_expanded_film", [
+    ("deploy", "minecraft:redstone"),           # distinguishing first step (fine grain)
+    ("deploy", "minecraft:dried_kelp"),
+    ("deploy", "minecraft:bone_meal"),
+    ("fill", "minecraft:long_swiftness"),
+    ("press",),
+    ("cut",),
+    ("deploy", "minecraft:iron_nugget"),
+]),
 
-    # ============================================================ EXPOSURE EXPANDED: instant slides (off by default)
-    mix("expanded_slides", "exposure_expanded:instant_c64_slide", [
-        "minecraft:lapis_lazuli", "minecraft:black_dye", "minecraft:emerald", "minecraft:cyan_dye",
-        "minecraft:magenta_dye", "minecraft:yellow_dye"] + ["minecraft:paper"] * 3, count=3, fluids=["minecraft:swiftness"]),
-    mix("expanded_slides", "exposure_expanded:instant_cga_slide",
-        ["minecraft:lapis_lazuli"] * 2 + ["minecraft:magenta_dye"] * 2 + ["minecraft:cyan_dye"] * 2
-        + ["minecraft:paper"] * 3, count=3, fluids=["minecraft:swiftness"]),
-    mix("expanded_slides", "exposure_expanded:instant_gameboy_slide",
-        ["minecraft:lapis_lazuli"] * 2 + ["minecraft:black_dye"] + ["minecraft:green_dye"] * 3
-        + ["minecraft:paper"] * 3, count=3, fluids=["minecraft:swiftness"]),
-    mix("expanded_slides", "exposure_expanded:instant_hires_black_and_white_slide", [
-        "minecraft:bone_meal", "minecraft:black_dye", "minecraft:redstone"] + ["minecraft:paper"] * 3, count=3, fluids=["minecraft:swiftness"]),
-    mix("expanded_slides", "exposure_expanded:instant_hires_color_slide", [
-        "minecraft:lapis_lazuli", "minecraft:black_dye", "minecraft:redstone", "minecraft:cyan_dye",
-        "minecraft:magenta_dye", "minecraft:yellow_dye"] + ["minecraft:paper"] * 3, count=3, fluids=["minecraft:swiftness"]),
-    mix("expanded_slides", "exposure_expanded:instant_nes_slide", [
-        "minecraft:lapis_lazuli", "minecraft:black_dye", "minecraft:red_mushroom", "minecraft:cyan_dye",
-        "minecraft:magenta_dye", "minecraft:yellow_dye"] + ["minecraft:paper"] * 3, count=3, fluids=["minecraft:swiftness"]),
+seq("expanded_films", "exposure_expanded:hires_color_film", "create:golden_sheet",
+    "incomplete_color_film",
+    [("deploy", "minecraft:redstone"), ("deploy", "minecraft:dried_kelp")]
+    + LONG_COLOR_LAYERS + COLOR_FINISH),
+vanity_film("exposure_expanded:gameboy_film", "minecraft:green_dye"),
+vanity_film("exposure_expanded:cga_film", "minecraft:cyan_dye", extra_after_first="minecraft:magenta_dye"),
+vanity_film("exposure_expanded:c64_film", "minecraft:emerald"),
+vanity_film("exposure_expanded:nes_film", "minecraft:red_mushroom"),
 
-    # ============================================================ POLAROID (on by default if installed)
-    # Instant camera: the vanilla crafter/crafting table becomes a Mechanical Crafter (the printer). Opens with it,
-    # so it cannot be confused with the base camera (also brass casing, but opening with an iron sheet).
-    seq("polaroid_camera", "exposure_polaroid:instant_camera", "create:brass_casing", "incomplete_instant_camera", [
-        ("deploy", "minecraft:crafter"),            # printer unit; distinguishing first step
-        ("deploy", "create:iron_sheet"),            # body plating
-        ("press",),
-        ("deploy_tag", "c:glass_panes/colorless"),  # lens
-        ("deploy_tag", "exposure:flashes"),         # built-in flash
-        ("deploy_tag", "minecraft:buttons"),        # shutter release
-    ]),
-    # Instant slides: every original ingredient, plus the film chemistry as potion fluid
-    # (Swiftness emulsion; Night Vision sensitizer on the high-sensitivity ones). Three slides per craft.
-    mix("polaroid_slides", "exposure_polaroid:instant_black_and_white_slide", [
-        "minecraft:bone_meal", "minecraft:bone_meal", "minecraft:black_dye"] + ["minecraft:paper"] * 3,
-        count=3, fluids=["minecraft:swiftness"]),
-    mix("polaroid_slides", "exposure_polaroid:high_sensitivity_instant_black_and_white_slide", [
-        "minecraft:bone_meal", "minecraft:black_dye", "minecraft:prismarine_crystals"] + ["minecraft:paper"] * 3,
-        count=3, fluids=["minecraft:swiftness", "minecraft:night_vision"]),
-    mix("polaroid_slides", "exposure_polaroid:instant_color_slide", [
-        "minecraft:lapis_lazuli", "minecraft:lapis_lazuli", "minecraft:black_dye", "minecraft:cyan_dye",
-        "minecraft:magenta_dye", "minecraft:yellow_dye"] + ["minecraft:paper"] * 3,
-        count=3, fluids=["minecraft:swiftness"]),
-    mix("polaroid_slides", "exposure_polaroid:high_sensitivity_instant_color_slide", [
-        "minecraft:lapis_lazuli", "minecraft:black_dye", "minecraft:prismarine_crystals", "minecraft:cyan_dye",
-        "minecraft:magenta_dye", "minecraft:yellow_dye"] + ["minecraft:paper"] * 3,
-        count=3, fluids=["minecraft:swiftness", "minecraft:night_vision"]),
+# ============================================================ EXPOSURE EXPANDED: lenses (off by default)
+
+seq("expanded_lenses", "exposure_expanded:telescopic_lens", "minecraft:spyglass", "incomplete_lens", [
+    ("deploy", "minecraft:amethyst_shard"),
+    ("deploy", "minecraft:amethyst_shard"),
+]),
+
+seq("expanded_lenses", "exposure_expanded:panoramic_lens", "minecraft:spyglass", "incomplete_lens", [
+    ("press",),                                 # flatten wide; distinguishes it from the telescopic lens
+    ("deploy", "minecraft:amethyst_shard"),
+    ("deploy", "minecraft:amethyst_shard"),
+]),
+
+# ============================================================ EXPOSURE EXPANDED: instant slides (off by default)
+
+mix("expanded_slides", "exposure_expanded:instant_c64_slide", [
+"minecraft:lapis_lazuli", "minecraft:black_dye", "minecraft:emerald", "minecraft:cyan_dye",
+"minecraft:magenta_dye", "minecraft:yellow_dye"] + ["minecraft:paper"] * 3, count=3, fluids=["minecraft:swiftness"]),
+
+mix("expanded_slides", "exposure_expanded:instant_cga_slide",
+["minecraft:lapis_lazuli"] * 2 + ["minecraft:magenta_dye"] * 2 + ["minecraft:cyan_dye"] * 2
++ ["minecraft:paper"] * 3, count=3, fluids=["minecraft:swiftness"]),
+
+mix("expanded_slides", "exposure_expanded:instant_gameboy_slide",
+["minecraft:lapis_lazuli"] * 2 + ["minecraft:black_dye"] + ["minecraft:green_dye"] * 3
++ ["minecraft:paper"] * 3, count=3, fluids=["minecraft:swiftness"]),
+
+mix("expanded_slides", "exposure_expanded:instant_hires_black_and_white_slide", [
+"minecraft:bone_meal", "minecraft:black_dye", "minecraft:redstone"] + ["minecraft:paper"] * 3, count=3, fluids=["minecraft:swiftness"]),
+
+mix("expanded_slides", "exposure_expanded:instant_hires_color_slide", [
+"minecraft:lapis_lazuli", "minecraft:black_dye", "minecraft:redstone", "minecraft:cyan_dye",
+"minecraft:magenta_dye", "minecraft:yellow_dye"] + ["minecraft:paper"] * 3, count=3, fluids=["minecraft:swiftness"]),
+
+mix("expanded_slides", "exposure_expanded:instant_nes_slide", [
+"minecraft:lapis_lazuli", "minecraft:black_dye", "minecraft:red_mushroom", "minecraft:cyan_dye",
+"minecraft:magenta_dye", "minecraft:yellow_dye"] + ["minecraft:paper"] * 3, count=3, fluids=["minecraft:swiftness"]),
+
+# ============================================================ POLAROID (on by default if installed)
+# Instant camera: the vanilla crafter/crafting table becomes a Mechanical Crafter (the printer). Opens with it,
+# so it cannot be confused with the base camera (also brass casing, but opening with an iron sheet).
+seq("polaroid_camera", "exposure_polaroid:instant_camera", "create:brass_casing", "incomplete_instant_camera", [
+    ("deploy", "minecraft:crafter"),            # printer unit; distinguishing first step
+    ("deploy", "create:iron_sheet"),            # body plating
+    ("press",),
+    ("deploy_tag", "c:glass_panes/colorless"),  # lens
+    ("deploy_tag", "exposure:flashes"),         # built-in flash
+    ("deploy_tag", "minecraft:buttons"),        # shutter release
+]),
+
+# Instant slides: every original ingredient, plus the film chemistry as potion fluid
+# (Swiftness emulsion; Night Vision sensitizer on the high-sensitivity ones). Three slides per craft.
+mix("polaroid_slides", "exposure_polaroid:instant_black_and_white_slide", [
+"minecraft:bone_meal", "minecraft:bone_meal", "minecraft:black_dye"] + ["minecraft:paper"] * 3,
+count=3, fluids=["minecraft:swiftness"]),
+
+mix("polaroid_slides", "exposure_polaroid:high_sensitivity_instant_black_and_white_slide", [
+"minecraft:bone_meal", "minecraft:black_dye", "minecraft:prismarine_crystals"] + ["minecraft:paper"] * 3,
+count=3, fluids=["minecraft:swiftness", "minecraft:night_vision"]),
+
+mix("polaroid_slides", "exposure_polaroid:instant_color_slide", [
+"minecraft:lapis_lazuli", "minecraft:lapis_lazuli", "minecraft:black_dye", "minecraft:cyan_dye",
+"minecraft:magenta_dye", "minecraft:yellow_dye"] + ["minecraft:paper"] * 3,
+count=3, fluids=["minecraft:swiftness"]),
+
+mix("polaroid_slides", "exposure_polaroid:high_sensitivity_instant_color_slide", [
+"minecraft:lapis_lazuli", "minecraft:black_dye", "minecraft:prismarine_crystals", "minecraft:cyan_dye",
+"minecraft:magenta_dye", "minecraft:yellow_dye"] + ["minecraft:paper"] * 3,
+count=3, fluids=["minecraft:swiftness", "minecraft:night_vision"]),
 ]
