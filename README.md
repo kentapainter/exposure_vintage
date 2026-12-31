@@ -28,7 +28,6 @@ Community Documentation: https://docs.neoforged.net/
 NeoForged Discord: https://discord.neoforged.net/
 
 Camera and film sprites in the artwork are from Exposure (MIT, mortuusars).
-All items from Exposure and Polaroid in the texturepack are from (ARR, soytutta).
-I made changes to the GUI and some items, and added some of my own incomplete items.
+Inspired in education edition cameras and the texturepack (ARR, soytutta).
 
 Project inspired by and based on (MIT, DrBiznes)
